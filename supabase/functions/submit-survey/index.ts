@@ -42,8 +42,16 @@ Deno.serve(async req=>{
  try{
   const raw=await req.text();if(raw.length>16000)throw Error('too large');
   const body=JSON.parse(raw);
-  if(body.schema_version!==1||!['ko','en','vi','zh-CN','mn','hi','ne'].includes(body.language)||!valid(body.answers))
+  if(body.schema_version!==1||!['ko','en','vi','zh-CN','mn','hi','ne','my','km'].includes(body.language)||!valid(body.answers))
     return new Response(JSON.stringify({saved:false}),{status:400,headers});
+  const captchaSecret=Deno.env.get('TURNSTILE_SECRET_KEY');
+  if(!captchaSecret || typeof body.captcha_token!=='string' || body.captcha_token.length>2048)
+    return new Response(JSON.stringify({saved:false,reason:'CAPTCHA_REQUIRED'}),{status:403,headers});
+  const verifyBody=new FormData();verifyBody.append('secret',captchaSecret);verifyBody.append('response',body.captcha_token);
+  const captcha=await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',body:verifyBody});
+  const verification=await captcha.json();
+  if(!verification.success || verification.hostname!==new URL(allowedOrigin).hostname)
+    return new Response(JSON.stringify({saved:false,reason:'CAPTCHA_FAILED'}),{status:403,headers});
   const db=createClient(Deno.env.get('SUPABASE_URL')!,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
   const {error}=await db.from('survey_responses').insert({schema_version:1,language:body.language,answers:body.answers});
   if(error)throw error;
