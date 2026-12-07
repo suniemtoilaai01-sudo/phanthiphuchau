@@ -13,28 +13,28 @@ const postcards=[
  ['Phú Quốc','Biển đảo · Du lịch','Phu Quoc island Vietnam']
 ];
 const cache=new Map();
-const photoLicense=/^(cc0|public.domain|cc-by(?:-sa)?(?:-\\d+(?:\\.\\d+)?)?)$/i;
+const photoLicense=/^(cc0|public.domain|cc-by(?:-sa)?(?:-\d+(?:\.\d+)?)?)$/i;
 // Search results are not automatically proof that the photo depicts the named place.
 // Reject weak matches rather than displaying a misleading image.
 const strictRules=[
- {terms:['Hanoi','Ha Noi','Hà Nội'],match:/\\b(hanoi|ha.noi|hà.nội)\\b/i},
- {terms:['Ha Long','Halong'],match:/\\b(ha.long|halong)\\b/i},
- {terms:['Hanoi','Ha Noi','Hà Nội'],match:/\\b(hanoi|ha.noi|hà.nội)\\b/i},
- {terms:['Hue','Huế'],match:/\\b(hue|huế)\\b/i},
- {terms:['Da Nang','Danang','Đà Nẵng'],match:/\\b(da.nang|danang|đà.nẵng)\\b/i},
- {terms:['Hoi An','Hội An'],match:/\\b(hoi.an|hội.an)\\b/i},
- {terms:['banh mi','bánh mì'],match:/\\b(banh.mi|bánh.mì)\\b/i},
- {terms:['Da Lat','Dalat','Đà Lạt'],match:/\\b(da.lat|dalat|đà.lạt)\\b/i},
- {terms:['Ho Chi Minh','Saigon','Sài Gòn'],match:/\\b(ho.chi.minh|saigon|sài.gòn)\\b/i},
- {terms:['Cai Rang','Cái Răng','Can Tho','Cần Thơ'],match:/\\b(cai.rang|cái.răng|can.tho|cần.thơ)\\b/i},
- {terms:['Phu Quoc','Phú Quốc'],match:/\\b(phu.quoc|phú.quốc)\\b/i}
+ {terms:['Hanoi','Ha Noi','Hà Nội'],match:/\b(hanoi|ha.noi|hà.nội)\b/i},
+ {terms:['Ha Long','Halong'],match:/\b(ha.long|halong)\b/i},
+ {terms:['Hanoi','Ha Noi','Hà Nội'],match:/\b(hanoi|ha.noi|hà.nội)\b/i},
+ {terms:['Hue','Huế'],match:/\b(hue|huế)\b/i},
+ {terms:['Da Nang','Danang','Đà Nẵng'],match:/\b(da.nang|danang|đà.nẵng)\b/i},
+ {terms:['Hoi An','Hội An'],match:/\b(hoi.an|hội.an)\b/i},
+ {terms:['banh mi','bánh mì'],match:/\b(banh.mi|bánh.mì)\b/i},
+ {terms:['Da Lat','Dalat','Đà Lạt'],match:/\b(da.lat|dalat|đà.lạt)\b/i},
+ {terms:['Ho Chi Minh','Saigon','Sài Gòn'],match:/\b(ho.chi.minh|saigon|sài.gòn)\b/i},
+ {terms:['Cai Rang','Cái Răng','Can Tho','Cần Thơ'],match:/\b(cai.rang|cái.răng|can.tho|cần.thơ)\b/i},
+ {terms:['Phu Quoc','Phú Quốc'],match:/\b(phu.quoc|phú.quốc)\b/i}
 ];
 const sceneRules={
- 'Vietnam Hanoi pho street food':/\\b(pho|phở)\\b/i,
- 'Ha Long Bay Vietnam':/\\b(ha.long|halong)\\b/i,
- 'Hue imperial citadel Vietnam':/\\b(hue|huế)\\b/i,
- 'Hoi An lanterns old town Vietnam':/\\b(hoi.an|hội.an)\\b/i,
- 'Cai Rang floating market Can Tho Vietnam':/\\b(cai.rang|cái.răng|can.tho|cần.thơ)\\b/i
+ 'Vietnam Hanoi pho street food':/\b(pho|phở)\b/i,
+ 'Ha Long Bay Vietnam':/\b(ha.long|halong)\b/i,
+ 'Hue imperial citadel Vietnam':/\b(hue|huế)\b/i,
+ 'Hoi An lanterns old town Vietnam':/\b(hoi.an|hội.an)\b/i,
+ 'Cai Rang floating market Can Tho Vietnam':/\b(cai.rang|cái.răng|can.tho|cần.thơ)\b/i
 };
 export async function getPhoto(term,match){
  const key=term+'|'+String(match||'');if(cache.has(key))return cache.get(key);
@@ -50,7 +50,7 @@ export async function getPhoto(term,match){
    const info=page.imageinfo?.[0],license=info?.extmetadata?.LicenseShortName?.value||'';
    const title=String(page.title||'').replace(/^File:/,'').replace(/[_-]/g,' ');
    if(match&&!match.test(title))continue;
-   if(info?.mime?.startsWith('image/')&&photoLicense.test(license.replace(/\\s+/g,'-'))&&info.thumburl)
+   if(info?.mime?.startsWith('image/')&&photoLicense.test(license.replace(/\s+/g,'-'))&&info.thumburl)
     return {url:info.thumburl,source:info.descriptionurl,license,title:page.title};
   }
   return null;
