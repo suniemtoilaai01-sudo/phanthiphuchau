@@ -21,7 +21,7 @@ async function getPhoto(term){
   api.searchParams.set('action','query');api.searchParams.set('generator','search');api.searchParams.set('gsrsearch','filetype:bitmap '+term);api.searchParams.set('gsrnamespace','6');api.searchParams.set('gsrlimit','12');api.searchParams.set('prop','imageinfo');api.searchParams.set('iiprop','url|extmetadata|mime');api.searchParams.set('iiurlwidth','800');api.searchParams.set('format','json');api.searchParams.set('origin','*');
   const response=await fetch(api.toString());if(!response.ok)throw Error('image fetch failed');
   const pages=Object.values((await response.json()).query?.pages||{});
-  for(const page of pages){const info=page.imageinfo?.[0],license=info?.extmetadata?.LicenseShortName?.value||'';if(info?.mime?.startsWith('image/')&&photoLicense.test(license.replace(/\\s+/g,'-'))&&info.thumburl)return {url:info.thumburl,source:info.descriptionurl,license,title:page.title};}
+  for(const page of pages){const info=page.imageinfo?.[0],license=info?.extmetadata?.LicenseShortName?.value||'';if(info?.mime?.startsWith('image/')&&photoLicense.test(license.replace(/\s+/g,'-'))&&info.thumburl)return {url:info.thumburl,source:info.descriptionurl,license,title:page.title};}
   return null;
  })().catch(()=>null);cache.set(term,promise);return promise;
 }
