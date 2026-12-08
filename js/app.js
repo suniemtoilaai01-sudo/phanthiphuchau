@@ -2,7 +2,7 @@ import {journey,postcard,hydratePostcard} from './journey.js';
 import {startDiscover} from './discover.js';
 import {saveSurvey, isSubmissionConfigured} from './supabase.js';
 // Production submissions are enabled only after an Edge Function URL is configured.
-const TURNSTILE_SITE_KEY=''; // Public site key only, never the secret key.
+const TURNSTILE_SITE_KEY='0x4AAAAAAGlW3DinNjxHRNif'; // Public site key only, never the secret key.
 const languages=['ko','en','vi','zh-CN','mn','hi','ne','my','km'];
 const labels={
 nationality:{codes:['kr','cn','mn','np','in','uz','other','prefer_not'],ko:['한국','중국','몽골','네팔','인도','우즈베키스탄','기타','응답하지 않음'],en:['South Korea','China','Mongolia','Nepal','India','Uzbekistan','Other','Prefer not to say'],vi:['Hàn Quốc','Trung Quốc','Mông Cổ','Nepal','Ấn Độ','Uzbekistan','Khác','Không muốn trả lời'],'zh-CN':['韩国','中国','蒙古','尼泊尔','印度','乌兹别克斯坦','其他','不愿回答'],mn:['Солонгос','Хятад','Монгол','Балба','Энэтхэг','Узбекистан','Бусад','Хариулахгүй'],hi:['दक्षिण कोरिया','चीन','मंगोलिया','नेपाल','भारत','उज़्बेकिस्तान','अन्य','उत्तर नहीं देना'],ne:['दक्षिण कोरिया','चीन','मङ्गोलिया','नेपाल','भारत','उज्बेकिस्तान','अन्य','उत्तर दिन चाहन्न']},
