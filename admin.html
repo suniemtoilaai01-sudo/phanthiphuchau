@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quản trị khảo sát | Vietnam Through Your Eyes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf6f4;color:#153b47;font:16px/1.55 system-ui,sans-serif}
+header{background:#103f44;color:white;padding:20px max(20px,calc((100% - 1120px)/2));display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+header a{color:#d5f5eb}main{max-width:1160px;margin:auto;padding:28px 20px 48px}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.12;margin:0 0 10px}h2{margin-top:0}
+section{background:white;border:1px solid #d4e6e2;border-radius:18px;padding:clamp(16px,4vw,28px);margin-top:20px}
+.controls,.stats{display:flex;gap:14px;flex-wrap:wrap;align-items:end}label{display:grid;gap:6px;font-weight:650}
+input,select,button{font:inherit;border:1px solid #a5c5c2;border-radius:9px;padding:9px;background:white;color:inherit;max-width:100%}
+button{cursor:pointer}a{color:#006963}.actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.stats>div{flex:1;min-width:120px;background:#eff8f5;padding:12px 16px;border-radius:10px}.stats strong{display:block;font-size:27px}
+.table{overflow:auto;max-height:60vh;margin-top:16px}table{border-collapse:collapse;width:100%;text-align:left}
+th,td{padding:10px 13px;border-bottom:1px solid #e1eeeb;min-width:95px;overflow-wrap:anywhere}td{max-width:420px;white-space:pre-wrap}th{position:sticky;top:0;background:#e5f2ef}
+#status[data-error=true]{color:#a51d39}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><strong>Vietnam Through Your Eyes</strong><a href="./">Mở trang khảo sát</a></header>
+<main>
+<h1>Quản trị khảo sát</h1>
+<p>Theo dõi và tra cứu phản hồi từ Google Sheets.</p>
+<section aria-labelledby="import-title">
+<h2 id="import-title">Mở dữ liệu phản hồi</h2>
+<p>Trong Google Sheets, chọn tab <strong>Responses</strong>, rồi chọn <strong>Tệp → Tải xuống → Giá trị được phân tách bằng dấu phẩy (.csv)</strong>.</p>
+<div class="actions">
+<label>Chọn tệp CSV <input id="file" type="file" accept=".csv,text/csv"></label>
+<a href="https://sheets.google.com/" target="_blank" rel="noopener noreferrer">Mở Google Sheets</a>
+<button id="clear" type="button" hidden>Xóa dữ liệu khỏi màn hình</button>
+</div>
+<p id="status" role="status">Dữ liệu được xử lý trong trình duyệt và sẽ bị xóa khỏi màn hình khi tải lại trang.</p>
+</section>
+<section id="results" aria-labelledby="results-title" hidden>
+<h2 id="results-title">Phản hồi khảo sát</h2>
+<div class="stats">
+<div><strong id="total"></strong>Tổng phản hồi</div>
+<div><strong id="languages"></strong>Ngôn ngữ</div>
+<div><strong id="matches"></strong>Kết quả lọc</div>
+</div>
+<div class="controls">
+<label>Tìm trong phản hồi <input id="search" type="search" placeholder="Nhập từ khóa"></label>
+<label>Ngôn ngữ <select id="language"></select></label>
+</div>
+<div class="table" tabindex="0" role="region" aria-label="Bảng phản hồi"><table><thead><tr id="columns"></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="page-info" role="status"></p>
+<div class="actions"><button id="prev" type="button">Trang trước</button><button id="next" type="button">Trang sau</button></div>
+</section>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const fileInput = byId('file');
+const search = byId('search');
+const language = byId('language');
+const labels = {received_at:'Thời gian nhận', schema_version:'Phiên bản', language:'Ngôn ngữ', name:'Tên', nationality:'Quốc tịch', q2Purpose:'Q2 · Mục đích', q2Places:'Q2 · Địa điểm'};
+const languages = {ko:'한국어', en:'English', vi:'Tiếng Việt', 'zh-CN':'简体中文', mn:'Монгол', hi:'हिन्दी', ne:'नेपाली', my:'မြန်မာ', km:'ខ្មែរ'};
+const pageSize = 25;
+let headers = [], responses = [], languageIndex = -1, page = 0, revision = 0;
+function parseCSV(source) {
+  source = source.replace(/^\uFEFF/, '');
+  const records = [];
+  let row = [], field = '', quoted = false, closed = false;
+  function addField() {
+    row.push(field);
+    field = '';
+    closed = false;
+  }
+  for (let i = 0; i < source.length; i++) {
+    const char = source[i];
+    if (quoted) {
+      if (char !== '"') field += char;
+      else if (source[i + 1] === '"') { field += '"'; i++; }
+      else { quoted = false; closed = true; }
+      continue;
+    }
+    if (char === ',' || char === '\n' || char === '\r') {
+      addField();
+      if (char !== ',') {
+        if (char === '\r' && source[i + 1] === '\n') i++;
+        if (row.some(value => value !== '')) records.push(row);
+        row = [];
+      }
+    } else if (closed) throw new Error('Tệp CSV có dấu ngoặc kép không hợp lệ.');
+    else if (char === '"' && field === '') quoted = true;
+    else field += char;
+  }
+  if (quoted) throw new Error('Tệp CSV có ô văn bản chưa đóng dấu ngoặc kép.');
+  addField();
+  if (row.some(value => value !== '')) records.push(row);
+  return records;
+}
+function setStatus(message, error = false) {
+  byId('status').textContent = message;
+  byId('status').dataset.error = String(error);
+}
+function render() {
+  const keyword = search.value.trim().toLocaleLowerCase();
+  const filtered = responses.filter(row =>
+    (!language.value || row[languageIndex] === language.value) &&
+    (!keyword || row.some(value => value.toLocaleLowerCase().includes(keyword))));
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  page = Math.min(page, totalPages - 1);
+  const fragment = document.createDocumentFragment();
+  for (const record of filtered.slice(page * pageSize, (page + 1) * pageSize)) {
+    const row = document.createElement('tr');
+    for (const value of record) row.insertCell().textContent = value;
+    fragment.append(row);
+  }
+  byId('rows').replaceChildren(fragment);
+  byId('matches').textContent = filtered.length;
+  byId('page-info').textContent = filtered.length ? 'Trang ' + (page + 1) + ' / ' + totalPages : 'Không có phản hồi phù hợp.';
+  byId('prev').disabled = page === 0;
+  byId('next').disabled = page + 1 >= totalPages;
+}
+for (const control of [search, language]) control.addEventListener('input', () => { page = 0; render(); });
+byId('prev').addEventListener('click', () => { page--; render(); });
+byId('next').addEventListener('click', () => { page++; render(); });
+function clearResults() {
+  headers = [];
+  responses = [];
+  languageIndex = -1;
+  search.value = '';
+  language.replaceChildren();
+  byId('rows').replaceChildren();
+  byId('columns').replaceChildren();
+  byId('results').hidden = true;
+}
+byId('clear').addEventListener('click', () => {
+  revision++;
+  fileInput.value = '';
+  clearResults();
+  byId('clear').hidden = true;
+  setStatus('Đã xóa dữ liệu khỏi màn hình.');
+});
+fileInput.addEventListener('change', async () => {
+  const file = fileInput.files[0];
+  if (!file) return;
+  const current = ++revision;
+  clearResults();
+  byId('clear').hidden = false;
+  setStatus('Đang đọc tệp…');
+  try {
+    const [first = [], ...records] = parseCSV(await file.text());
+    if (current !== revision) return;
+    const fields = first.map(value => value.trim());
+    const index = fields.indexOf('language');
+    if (index < 0 || !['received_at', 'q1', 'q11'].every(field => fields.includes(field))) {
+      throw new Error('Hãy chọn CSV tải từ tab Responses của khảo sát.');
+    }
+    if (records.some(record => record.length > fields.length)) {
+      throw new Error('Tệp CSV có dòng chứa nhiều cột hơn hàng tiêu đề.');
+    }
+    headers = fields;
+    responses = records.map(record => headers.map((_, column) => record[column] ?? ''));
+    languageIndex = index;
+    const codes = [...new Set(responses.map(row => row[index]).filter(Boolean))].sort();
+    language.add(new Option('Tất cả ngôn ngữ', ''));
+    for (const code of codes) language.add(new Option(Object.hasOwn(languages, code) ? languages[code] : code, code));
+    for (const field of headers) {
+      const cell = document.createElement('th');
+      cell.scope = 'col';
+      cell.textContent = Object.hasOwn(labels, field) ? labels[field] : /^q\d/.test(field) ? field.toUpperCase() : field;
+      byId('columns').append(cell);
+    }
+    byId('total').textContent = responses.length;
+    byId('languages').textContent = codes.length;
+    byId('results').hidden = false;
+    page = 0;
+    render();
+    setStatus('Đã mở ' + responses.length + ' phản hồi.');
+  } catch (error) {
+    if (current === revision) setStatus(error.message, true);
+  }
+});
+</script>
+</body>
+</html>
