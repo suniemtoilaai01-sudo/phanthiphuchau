@@ -1,4 +1,11 @@
-# Vietnam Through Your Eyes
+# Discover Vietnam, One Perspective at a Time
+
+- [Khảo sát đang thu thập phản hồi](https://suniemtoilaai01-sudo.github.io/phanthiphuchau/discover-vietnam/)
+- [Xem và tải kết quả mã hóa](https://suniemtoilaai01-sudo.github.io/phanthiphuchau/discover-vietnam/admin.html)
+
+Hai địa chỉ GitHub Pages chuyển tiếp đến website đang lưu phản hồi. Trong trang kết quả, nhập mật khẩu và bấm **Tải tệp kết quả mã hóa** để tải bản mới nhất. Mở lại tệp trên cùng trang bằng cách nhập mật khẩu rồi chọn tệp.
+
+## Bản khảo sát trước đây
 
 - [Trang khảo sát](https://suniemtoilaai01-sudo.github.io/phanthiphuchau/)
 - [Trang quản trị](https://suniemtoilaai01-sudo.github.io/phanthiphuchau/admin.html)
