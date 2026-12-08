@@ -28,7 +28,8 @@ th,td{padding:10px 13px;border-bottom:1px solid #e1eeeb;min-width:95px;overflow-
 <h2 id="import-title">Mở dữ liệu phản hồi</h2>
 <p>Trong Google Sheets, chọn tab <strong>Responses</strong>, rồi chọn <strong>Tệp → Tải xuống → Giá trị được phân tách bằng dấu phẩy (.csv)</strong>.</p>
 <div class="actions">
-<label>Chọn tệp CSV <input id="file" type="file" accept=".csv,text/csv"></label>
+<label>Mật khẩu tệp kết quả <input id="password" type="password" autocomplete="off"></label>
+<label>Chọn tệp kết quả <input id="file" type="file" accept=".csv,.vnresults,text/csv"></label>
 <a href="https://sheets.google.com/" target="_blank" rel="noopener noreferrer">Mở Google Sheets</a>
 <button id="clear" type="button" hidden>Xóa dữ liệu khỏi màn hình</button>
 </div>
@@ -36,6 +37,8 @@ th,td{padding:10px 13px;border-bottom:1px solid #e1eeeb;min-width:95px;overflow-
 </section>
 <section id="results" aria-labelledby="results-title" hidden>
 <h2 id="results-title">Phản hồi khảo sát</h2>
+<p>Xuất toàn bộ dữ liệu thành tệp mã hóa. Để mở lại, nhập mật khẩu rồi chọn tệp .vnresults.</p>
+<button id="export" type="button">Tải tệp kết quả có mật khẩu</button>
 <div class="stats">
 <div><strong id="total"></strong>Tổng phản hồi</div>
 <div><strong id="languages"></strong>Ngôn ngữ</div>
@@ -60,6 +63,37 @@ const labels = {received_at:'Thời gian nhận', schema_version:'Phiên bản',
 const languages = {ko:'한국어', en:'English', vi:'Tiếng Việt', 'zh-CN':'简体中文', mn:'Монгол', hi:'हिन्दी', ne:'नेपाली', my:'မြန်မာ', km:'ខ្មែរ'};
 const pageSize = 25;
 let headers = [], responses = [], languageIndex = -1, page = 0, revision = 0;
+
+const signature = new TextEncoder().encode('VNS1');
+async function resultsKey(password, salt) {
+  const raw = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    {name:'PBKDF2', hash:'SHA-256', salt, iterations:600000},
+    raw, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']
+  );
+}
+async function encryptResults(csv, password) {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await resultsKey(password, salt);
+  const encrypted = await crypto.subtle.encrypt({name:'AES-GCM', iv}, key, new TextEncoder().encode(csv));
+  return new Blob([signature, salt, iv, encrypted], {type:'application/octet-stream'});
+}
+async function decryptResults(file, password) {
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  if (bytes.length < 48 || !signature.every((value, i) => bytes[i] === value)) {
+    throw new Error('Tệp kết quả không đúng định dạng.');
+  }
+  if (!password) throw new Error('Nhập mật khẩu trước khi chọn tệp mã hóa.');
+  const key = await resultsKey(password, bytes.slice(4,20));
+  try {
+    const plain = await crypto.subtle.decrypt({name:'AES-GCM', iv:bytes.slice(20,32)}, key, bytes.slice(32));
+    return new TextDecoder().decode(plain);
+  } catch {
+    throw new Error('Sai mật khẩu hoặc tệp đã bị thay đổi.');
+  }
+}
+
 function parseCSV(source) {
   source = source.replace(/^\uFEFF/, '');
   const records = [];
@@ -132,6 +166,7 @@ function clearResults() {
 byId('clear').addEventListener('click', () => {
   revision++;
   fileInput.value = '';
+  byId('password').value = '';
   clearResults();
   byId('clear').hidden = true;
   setStatus('Đã xóa dữ liệu khỏi màn hình.');
@@ -139,12 +174,16 @@ byId('clear').addEventListener('click', () => {
 fileInput.addEventListener('change', async () => {
   const file = fileInput.files[0];
   if (!file) return;
+  fileInput.value = '';
   const current = ++revision;
   clearResults();
   byId('clear').hidden = false;
   setStatus('Đang đọc tệp…');
   try {
-    const [first = [], ...records] = parseCSV(await file.text());
+    const source = file.name.toLowerCase().endsWith('.vnresults')
+      ? await decryptResults(file, byId('password').value)
+      : await file.text();
+    const [first = [], ...records] = parseCSV(source);
     if (current !== revision) return;
     const fields = first.map(value => value.trim());
     const index = fields.indexOf('language');
@@ -174,6 +213,33 @@ fileInput.addEventListener('change', async () => {
     setStatus('Đã mở ' + responses.length + ' phản hồi.');
   } catch (error) {
     if (current === revision) setStatus(error.message, true);
+  }
+});
+
+byId('export').addEventListener('click', async () => {
+  const password = byId('password').value;
+  if (password.length < 12) { setStatus('Hãy nhập mật khẩu có ít nhất 12 ký tự.', true); return; }
+  const button = byId('export');
+  const current = revision;
+  button.disabled = true;
+  try {
+    const cell = value => {
+      const safe = /^[\s]*[=+@-]/.test(value) ? "'" + value : value;
+      return '"' + safe.replace(/"/g, '""') + '"';
+    };
+    const csv = '\uFEFF' + [headers, ...responses].map(row => row.map(cell).join(',')).join('\r\n') + '\r\n';
+    const encrypted = await encryptResults(csv, password);
+    if (current !== revision) return;
+    const anchor = document.createElement('a');
+    anchor.href = URL.createObjectURL(encrypted);
+    anchor.download = 'vietnam-survey-results.vnresults';
+    anchor.click();
+    setTimeout(() => URL.revokeObjectURL(anchor.href), 1000);
+    setStatus('Đã tạo tệp kết quả mã hóa.');
+  } catch {
+    if (current === revision) setStatus('Không thể mã hóa tệp. Hãy mở trang qua HTTPS.', true);
+  } finally {
+    button.disabled = false;
   }
 });
 </script>

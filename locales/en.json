@@ -1,7 +1,7 @@
 {
   "intro": "Vietnam Through Your Eyes",
   "desc": "An anonymous survey about how people from other countries perceive and like Vietnam.",
-  "purpose": "Research aim: compare perceptions, attractions and intentions to visit Vietnam.",
+  "purpose": "We measure how much people like Vietnam and what appeals to them, compare perceptions by visit experience, nationality, and age group, and explore how liking Vietnam relates to plans to visit.",
   "privacy": "Name is optional. No email, phone number or address is requested. Responses are for research purposes only.",
   "duration": "Estimated time: 3–5 minutes (not yet tested)",
   "start": "Start survey",
@@ -30,7 +30,7 @@
     "What images come to mind when you think of Vietnam?",
     "What are Vietnam's most appealing features?",
     "How much do you agree with these statements?",
-    "Where do you get information about Vietnam?",
+    "Where have you obtained information about Vietnam?",
     "Which Vietnamese cities would you like to visit?",
     "How likely are you to visit Vietnam in the next year?",
     "Share your thoughts about Vietnam.",
@@ -50,5 +50,100 @@
     "People in Vietnam are friendly.",
     "Celebrities and influencers affect my perception of Vietnam.",
     "I am interested in Vietnamese popular culture."
-  ]
+  ],
+  "topic": "Why Vietnam?",
+  "language": "Language",
+  "departure": "Departure",
+  "arrival": "Arrival",
+  "low": "Very low",
+  "high": "Very high",
+  "disagree": "Strongly disagree",
+  "agree": "Strongly agree",
+  "unlikely": "Very unlikely",
+  "likely": "Very likely",
+  "maxChoices": "Select up to {n}",
+  "optionalText": "Optional · 1–2 sentences",
+  "security": "Complete the security check.",
+  "explore": "Explore Vietnam",
+  "backup": "Download response copy (CSV)",
+  "options": {
+    "nationality": [
+      "South Korea",
+      "China",
+      "Mongolia",
+      "Nepal",
+      "India",
+      "Uzbekistan",
+      "Other",
+      "Prefer not to say"
+    ],
+    "age": [
+      "Under 20",
+      "20–29",
+      "30–39",
+      "40–49",
+      "50 or older"
+    ],
+    "visitPurpose": [
+      "Tourism",
+      "Business",
+      "Family/friends",
+      "Study",
+      "Residence",
+      "Other"
+    ],
+    "places": [
+      "Da Nang",
+      "Nha Trang",
+      "Phu Quoc",
+      "Ho Chi Minh City",
+      "Hanoi",
+      "Da Lat",
+      "Hoi An",
+      "Ha Long",
+      "Other"
+    ],
+    "images": [
+      "Food",
+      "Coffee",
+      "Beaches & resorts",
+      "Low costs",
+      "Beer",
+      "People & friendliness",
+      "Football",
+      "Motorbikes & cityscapes",
+      "Other"
+    ],
+    "attractions": [
+      "Nature & scenery",
+      "Food",
+      "Prices",
+      "Weather",
+      "Resorts",
+      "Friendliness",
+      "Geographic proximity",
+      "Convenient services",
+      "Other"
+    ],
+    "sources": [
+      "YouTube",
+      "Social media",
+      "Family/friends",
+      "Television",
+      "News",
+      "Blogs/online communities",
+      "Never searched"
+    ],
+    "cities": [
+      "Da Nang",
+      "Nha Trang",
+      "Phu Quoc",
+      "Ho Chi Minh City",
+      "Hanoi",
+      "Da Lat",
+      "Other",
+      "No specific destination"
+    ]
+  },
+  "allStatements": "Choose how much you agree with each statement."
 }

@@ -1,7 +1,7 @@
 {
   "intro": "Việt Nam qua góc nhìn của bạn",
   "desc": "Khảo sát ẩn danh về nhận thức và mức độ yêu thích Việt Nam của người nước ngoài.",
-  "purpose": "Mục tiêu: so sánh nhận thức, yếu tố hấp dẫn và ý định đến Việt Nam.",
+  "purpose": "Khảo sát đo mức độ yêu thích và các yếu tố hấp dẫn, so sánh nhận thức theo trải nghiệm đến Việt Nam, quốc tịch và nhóm tuổi, đồng thời phân tích mối liên hệ giữa mức độ yêu thích và ý định đến Việt Nam.",
   "privacy": "Tên không bắt buộc. Không yêu cầu email, số điện thoại hoặc địa chỉ. Dữ liệu chỉ phục vụ nghiên cứu.",
   "duration": "Thời gian dự kiến: 3–5 phút (chưa kiểm thử)",
   "start": "Bắt đầu",
@@ -30,7 +30,7 @@
     "Khi nhắc đến Việt Nam, bạn nghĩ đến hình ảnh nào?",
     "Những yếu tố hấp dẫn nhất của Việt Nam là gì?",
     "Bạn đồng ý với các nhận định sau ở mức độ nào?",
-    "Bạn biết thông tin về Việt Nam từ đâu?",
+    "Bạn đã tìm hiểu thông tin về Việt Nam từ những nguồn nào?",
     "Bạn muốn đến thành phố nào ở Việt Nam?",
     "Bạn có ý định đến Việt Nam trong một năm tới ở mức độ nào?",
     "Hãy chia sẻ suy nghĩ của bạn về Việt Nam.",
@@ -50,5 +50,100 @@
     "Người nổi tiếng và influencer ảnh hưởng đến nhận thức của tôi về Việt Nam.",
     "Tôi quan tâm đến văn hóa đại chúng Việt Nam."
   ],
-  "q6Instruction": "Vui lòng chọn mức độ đồng ý từ 1 đến 5 cho từng nhận định."
+  "q6Instruction": "Vui lòng chọn mức độ đồng ý từ 1 đến 5 cho từng nhận định.",
+  "topic": "Tại sao lại là Việt Nam?",
+  "language": "Ngôn ngữ",
+  "departure": "Khởi hành",
+  "arrival": "Đến nơi",
+  "low": "Rất thấp",
+  "high": "Rất cao",
+  "disagree": "Hoàn toàn không đồng ý",
+  "agree": "Hoàn toàn đồng ý",
+  "unlikely": "Rất khó có khả năng",
+  "likely": "Rất có khả năng",
+  "maxChoices": "Chọn tối đa {n}",
+  "optionalText": "Không bắt buộc · 1–2 câu",
+  "security": "Vui lòng hoàn thành xác minh bảo mật.",
+  "explore": "Khám phá Việt Nam",
+  "backup": "Tải bản sao câu trả lời (CSV)",
+  "options": {
+    "nationality": [
+      "Hàn Quốc",
+      "Trung Quốc",
+      "Mông Cổ",
+      "Nepal",
+      "Ấn Độ",
+      "Uzbekistan",
+      "Khác",
+      "Không muốn trả lời"
+    ],
+    "age": [
+      "Dưới 20",
+      "20–29",
+      "30–39",
+      "40–49",
+      "Từ 50 trở lên"
+    ],
+    "visitPurpose": [
+      "Du lịch",
+      "Công việc",
+      "Thăm gia đình/bạn bè",
+      "Học tập",
+      "Cư trú",
+      "Khác"
+    ],
+    "places": [
+      "Đà Nẵng",
+      "Nha Trang",
+      "Phú Quốc",
+      "TP. Hồ Chí Minh",
+      "Hà Nội",
+      "Đà Lạt",
+      "Hội An",
+      "Hạ Long",
+      "Khác"
+    ],
+    "images": [
+      "Ẩm thực",
+      "Cà phê",
+      "Biển và khu nghỉ dưỡng",
+      "Chi phí thấp",
+      "Bia",
+      "Con người và sự thân thiện",
+      "Bóng đá",
+      "Xe máy và cảnh quan đô thị",
+      "Khác"
+    ],
+    "attractions": [
+      "Phong cảnh và thiên nhiên",
+      "Ẩm thực",
+      "Giá cả",
+      "Thời tiết",
+      "Nghỉ dưỡng",
+      "Sự thân thiện",
+      "Khoảng cách địa lý",
+      "Sự tiện lợi của dịch vụ",
+      "Khác"
+    ],
+    "sources": [
+      "YouTube",
+      "Mạng xã hội",
+      "Gia đình/bạn bè",
+      "Truyền hình",
+      "Tin tức",
+      "Blog/cộng đồng trực tuyến",
+      "Chưa từng tìm kiếm"
+    ],
+    "cities": [
+      "Đà Nẵng",
+      "Nha Trang",
+      "Phú Quốc",
+      "TP. Hồ Chí Minh",
+      "Hà Nội",
+      "Đà Lạt",
+      "Khác",
+      "Chưa có địa điểm cụ thể"
+    ]
+  },
+  "allStatements": "Chọn mức độ đồng ý với từng nhận định."
 }
