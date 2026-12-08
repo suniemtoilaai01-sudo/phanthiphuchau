@@ -1,11 +1,11 @@
-// Set the deployed Supabase Edge Function endpoint below after server-side configuration.
-// Never put a service_role key, database password, or private token in this file.
-const SUBMIT_ENDPOINT = ''; // Paste: https://YOUR_PROJECT_REF.supabase.co/functions/v1/submit-survey
-export const isSubmissionConfigured = () => /^https:\/\/[a-z0-9-]+\.supabase\.co\/functions\/v1\/submit-survey$/.test(SUBMIT_ENDPOINT);
+// Google Sheets submission via Cloudflare Worker → Google Apps Script.
+// This public endpoint is not a secret. The Worker holds all server credentials.
+const SUBMIT_ENDPOINT = 'https://vietnam-survey-responses.suniemtoilaai01.workers.dev/submit';
+export const isSubmissionConfigured = () => /^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev\/submit$/.test(SUBMIT_ENDPOINT);
 export async function saveSurvey(payload) {
   if (!isSubmissionConfigured()) throw new Error('NOT_CONFIGURED');
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 15000);
+  const timeout = setTimeout(() => controller.abort(), 25000);
   try {
     const response = await fetch(SUBMIT_ENDPOINT, {
       method: 'POST', headers: {'Content-Type':'application/json'},
