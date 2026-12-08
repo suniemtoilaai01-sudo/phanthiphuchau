@@ -75,6 +75,33 @@ function mountCaptcha(){
 function update(el){if(step===-1){answers.nationality=el.value;return}if(step===0)answers.q1=el.value;if(step===1){if(el.name==='visited'){answers.q2=el.value;if(el.value==='no'){answers.q2Purpose=null;answers.q2Places=[]}render()}else if(el.name==='visitPurpose')answers.q2Purpose=el.value;else answers.q2Places=checked('places')}if(step===2)answers.q3=Number(el.value);if(step===3||step===4||step===6||step===7){const k=({3:'q4',4:'q5',6:'q7',7:'q8'})[step],group=({3:'images',4:'attractions',6:'sources',7:'cities'})[step],max=({3:3,4:3,6:0,7:2})[step];let chosen=checked(group);if(group==='sources'&&chosen.includes('never'))chosen=el.value==='never'?['never']:chosen.filter(x=>x!=='never');if(group==='cities'&&chosen.includes('unsure'))chosen=el.value==='unsure'?['unsure']:chosen.filter(x=>x!=='unsure');if(max&&chosen.length>max){el.checked=false;document.getElementById('error').textContent=t.limit;return}answers[k]=chosen;document.querySelectorAll('input[name="'+group+'"]').forEach(x=>x.checked=chosen.includes(x.value));document.getElementById('error').textContent=''}if(step===5)answers.q6[Number(el.name.split('_')[1])]=Number(el.value);if(step===8)answers.q9=Number(el.value)}
 function checked(name){return [...document.querySelectorAll('input[name="'+name+'"]:checked')].map(x=>x.value)}
 function valid(){if(step===-1)return true;if(step===0)return !!answers.q1;if(step===1)return answers.q2==='no'||(answers.q2==='yes'&&!!answers.q2Purpose);if(step===2)return answers.q3!==null;if(step===3)return answers.q4.length>0&&answers.q4.length<=3;if(step===4)return answers.q5.length>0&&answers.q5.length<=3;if(step===5)return answers.q6.every(x=>Number.isInteger(x)&&x>=1&&x<=5);if(step===6)return answers.q7.length>0;if(step===7)return answers.q8.length>0&&answers.q8.length<=2;if(step===8)return answers.q9!==null;return true}
+function responseBackup(payload) {
+ const columns=['received_at','schema_version','language','name','nationality','q1','q2','q2Purpose','q2Places','q3','q4','q5','q6_1','q6_2','q6_3','q6_4','q6_5','q6_6','q7','q8','q9','q10','q11'];
+ const a=payload.answers;
+ const values=['',payload.schema_version,payload.language,a.name,a.nationality,a.q1,a.q2,a.q2Purpose,a.q2Places.join('|'),a.q3,a.q4.join('|'),a.q5.join('|'),...a.q6,a.q7.join('|'),a.q8.join('|'),a.q9,a.q10,a.q11];
+ const cell=value=>{
+  let text=String(value??'');
+  if(/^[\s]*[=+@-]/.test(text))text="'"+text;
+  return '"'+text.replace(/"/g,'""')+'"';
+ };
+ return '\uFEFF'+columns.join(',')+'\r\n'+values.map(cell).join(',')+'\r\n';
+}
+function offerResponseBackup(errorEl,payload){
+ const button=document.createElement('button');
+ button.type='button';
+ button.className='secondary';
+ button.id='response-backup';
+ button.textContent=({vi:'Tải bản sao câu trả lời (CSV)',ko:'응답 사본 다운로드 (CSV)'})[payload.language]||'Download response copy (CSV)';
+ button.addEventListener('click',()=>{
+  const url=URL.createObjectURL(new Blob([responseBackup(payload)],{type:'text/csv;charset=utf-8'}));
+  const link=document.createElement('a');
+  link.href=url;
+  link.download='vietnam-survey-unconfirmed-'+new Date().toISOString().replace(/[:.]/g,'-')+'.csv';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+ });
+ errorEl.after(button);
+}
 async function advance(){
  if(busy)return;
  if(step===-1)answers.name=document.getElementById('name').value.trim();
@@ -86,11 +113,12 @@ async function advance(){
  if(!captchaToken){errorEl.textContent=({ko:'보안 확인을 완료해 주세요.',en:'Complete the security check.',vi:'Vui lòng hoàn thành xác minh bảo mật.'})[lang]||'Complete the security check.';return}
  busy=true;const button=document.getElementById('next');button.disabled=true;
  errorEl.textContent='';
+ document.getElementById('response-backup')?.remove();
+ const payload={schema_version:1,language:lang,answers:structuredClone(answers),captcha_token:captchaToken};
  try{
-  const payload={schema_version:1,language:lang,answers:structuredClone(answers),captcha_token:captchaToken};
   await saveSurvey(payload);
   finished=true;step=11;render();
- }catch(error){errorEl.textContent=saveFailure()+(error.saveCode?' ['+error.saveCode+']':'');button.disabled=false;captchaToken='';if(window.turnstile&&captchaWidget!==null)window.turnstile.reset(captchaWidget)}
+ }catch(error){errorEl.textContent=saveFailure()+(error.saveCode?' ['+error.saveCode+']':'');offerResponseBackup(errorEl,payload);button.disabled=false;captchaToken='';if(window.turnstile&&captchaWidget!==null)window.turnstile.reset(captchaWidget)}
  finally{busy=false}
 }
 async function setLanguage(next){if(!languages.includes(next))return;if(step===-1&&document.getElementById('name'))answers.name=document.getElementById('name').value;if(step===9||step===10){const field=document.getElementById('q'+(step+1));if(field)answers['q'+(step+1)]=field.value}if(stopDiscover){stopDiscover();stopDiscover=null}const r=await fetch('./locales/'+next+'.json');if(!r.ok)throw Error('translation missing');t=await r.json();lang=next;render()}
