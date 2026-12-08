@@ -35,12 +35,13 @@ const valid=(a:any)=>a&&typeof a==='object'&&
 Deno.serve(async req=>{
  const origin=req.headers.get('origin')||'';
  const headers={...cors(origin),'Content-Type':'application/json'};
- if(req.method==='OPTIONS')return new Response(null,{status:204,headers});
+ if(req.method==='OPTIONS')return new Response(null,{status:allowedOrigin&&origin===allowedOrigin?204:403,headers});
  if(req.method!=='POST'||!allowedOrigin||origin!==allowedOrigin)return new Response(JSON.stringify({saved:false}),{status:403,headers});
  const length=Number(req.headers.get('content-length')||0);
  if(length>16000)return new Response(JSON.stringify({saved:false}),{status:413,headers});
  try{
-  const raw=await req.text();if(raw.length>16000)throw Error('too large');
+  const raw=await req.text();if(new TextEncoder().encode(raw).byteLength>16000)throw Error('too large');
+  if(!(req.headers.get('content-type')||'').toLowerCase().startsWith('application/json')) return new Response(JSON.stringify({saved:false}),{status:415,headers});
   const body=JSON.parse(raw);
   if(body.schema_version!==1||!['ko','en','vi','zh-CN','mn','hi','ne','my','km'].includes(body.language)||!valid(body.answers))
     return new Response(JSON.stringify({saved:false}),{status:400,headers});
@@ -48,11 +49,14 @@ Deno.serve(async req=>{
   if(!captchaSecret || typeof body.captcha_token!=='string' || body.captcha_token.length>2048)
     return new Response(JSON.stringify({saved:false,reason:'CAPTCHA_REQUIRED'}),{status:403,headers});
   const verifyBody=new FormData();verifyBody.append('secret',captchaSecret);verifyBody.append('response',body.captcha_token);
-  const captcha=await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',body:verifyBody});
+  const captcha=await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',body:verifyBody,signal:AbortSignal.timeout(8000)});
   const verification=await captcha.json();
   if(!verification.success || verification.hostname!==new URL(allowedOrigin).hostname)
     return new Response(JSON.stringify({saved:false,reason:'CAPTCHA_FAILED'}),{status:403,headers});
-  const db=createClient(Deno.env.get('SUPABASE_URL')!,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+  const supabaseUrl=Deno.env.get('SUPABASE_URL');
+  const serviceKey=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+  if(!supabaseUrl||!serviceKey)return new Response(JSON.stringify({saved:false,reason:'STORAGE_NOT_CONFIGURED'}),{status:503,headers});
+  const db=createClient(supabaseUrl,serviceKey,{auth:{persistSession:false,autoRefreshToken:false}});
   const {error}=await db.from('survey_responses').insert({schema_version:1,language:body.language,answers:body.answers});
   if(error)throw error;
   return new Response(JSON.stringify({saved:true}),{status:201,headers});
