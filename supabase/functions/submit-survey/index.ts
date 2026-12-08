@@ -27,7 +27,7 @@ const valid=(a:any)=>a&&typeof a==='object'&&
  one(a.q1,validCodes.q1)&&
  (a.q2==='no'||(a.q2==='yes'&&one(a.q2Purpose,validCodes.purpose)&&Array.isArray(a.q2Places)&&a.q2Places.every((v:unknown)=>one(v,validCodes.places))))&&
  scale(a.q3)&&many(a.q4,validCodes.q4,3)&&many(a.q5,validCodes.q5,3)&&
- Array.isArray(a.q6)&&a.q6.length===6&&a.q6.every((v:unknown)=>v==='unknown'||scale(v))&&
+ Array.isArray(a.q6)&&a.q6.length===6&&a.q6.every((v:unknown)=>scale(v))&&
  many(a.q7,validCodes.q7)&&(!a.q7.includes('never')||a.q7.length===1)&&
  many(a.q8,validCodes.q8,2)&&(!a.q8.includes('unsure')||a.q8.length===1)&&
  scale(a.q9)&&typeof a.q10==='string'&&a.q10.length<=1000&&
