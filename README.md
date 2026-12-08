@@ -3,7 +3,17 @@
 - [Trang khảo sát](https://suniemtoilaai01-sudo.github.io/phanthiphuchau/)
 - [Trang quản trị](https://suniemtoilaai01-sudo.github.io/phanthiphuchau/admin.html)
 
-Trang khảo sát có 11 câu hỏi và 9 ngôn ngữ. Hai trang được phục vụ từ nhánh `main` qua GitHub Pages.
+Trang khảo sát có 11 câu hỏi và 7 ngôn ngữ. Hai trang được phục vụ từ nhánh `main` qua GitHub Pages.
+
+## Xuất và mở tệp có mật khẩu
+
+Từ tab Responses riêng tư, tải CSV rồi mở CSV trên trang quản trị. Nhập mật khẩu và bấm **Tải tệp kết quả có mật khẩu**. Để đọc lại `.vnresults`, nhập mật khẩu trước khi chọn tệp trên cùng trang. Dữ liệu, mật khẩu và tệp được xử lý trên thiết bị. Tệp dùng AES-256-GCM và PBKDF2-SHA-256 với salt riêng cho mỗi lần xuất.
+
+## Kiểm tra trước khi công bố
+
+- [ ] Nhờ người thông thạo từng ngôn ngữ đối chiếu câu hỏi và phương án trong `locales/` với bản gốc.
+- [ ] Bấm giờ từ lúc bắt đầu đến lúc hoàn thành trên điện thoại và máy tính để xác nhận 3–5 phút.
+- [ ] Xác nhận bản thử nghiệm riêng có thể ghi vào tab Responses và hiển thị lời cảm ơn sau xác nhận lưu.
 
 ## Xem phản hồi
 
