@@ -51,14 +51,49 @@ export async function getPhoto(term,match){
    const title=String(page.title||'').replace(/^File:/,'').replace(/[_-]/g,' ');
    if(match&&!match.test(title))continue;
    if(info?.mime?.startsWith('image/')&&photoLicense.test(license.replace(/\s+/g,'-'))&&info.thumburl)
-    return {url:info.thumburl,source:info.descriptionurl,license,title:page.title};
+    return {url:info.thumburl,source:info.descriptionurl,license,title:page.title,author:new DOMParser().parseFromString(info.extmetadata?.Artist?.value||'', 'text/html').body.textContent.trim()};
   }
   return null;
  })().catch(()=>null);cache.set(key,promise);return promise;
 }
 export function postcardPhotoRule(step){return strictRules[step]?.match||null}
 export function discoveryPhotoRule(term){return sceneRules[term]||null}
-export function journey(step){const pts=Array.from({length:11},(_,i)=>({x:24+i*55,y:40+15*Math.sin(i*Math.PI/2)}));const d=pts.map((p,i)=>(i?'L':'M')+p.x+' '+p.y).join(' ');const end=pts[Math.max(0,Math.min(10,step))];const partial=pts.slice(0,step+1).map((p,i)=>(i?'L':'M')+p.x+' '+p.y).join(' ');return '<div class="journey" aria-label="Question '+(step+1)+' of 11"><div class="journey-meta"><span>START · HÀ NỘI</span><span>'+(step+1)+' / 11</span><span>FINISH · VIETNAM</span></div><svg viewBox="0 0 600 92" role="img" aria-label="11-stop journey progress"><path class="trail" d="'+d+'"/><path class="done" d="'+partial+'"/>'+pts.map((p,i)=>'<circle class="dot '+(i<=step?'passed':'')+'" cx="'+p.x+'" cy="'+p.y+'" r="7"/>').join('')+'<g transform="translate('+end.x+' '+(end.y-19)+')"><path class="plane" d="M-12 5 L13 -5 L2 15 L-1 5 Z"/></g></svg></div>'}
-export function postcard(step){const item=postcards[step];return '<aside class="postcard" aria-label="Vietnam travel postcard"><div class="postcard-photo" id="postcard-photo"></div><div class="postcard-copy"><span class="tag">DISCOVER A PLACE</span><strong>'+item[0]+'</strong><p>'+item[1]+'</p><small>Vietnam Through Your Eyes</small><div id="photo-credit"></div></div></aside>'}
-export async function hydratePostcard(step){const item=postcards[step],target=document.getElementById('postcard-photo');if(!target)return;const photo=await getPhoto(item[2],postcardPhotoRule(step));if(!target.isConnected)return;if(!photo){target.setAttribute('role','img');target.setAttribute('aria-label','No verified photo available for '+item[0]);return;}const img=document.createElement('img');img.src=photo.url;img.alt=item[1];img.loading='lazy';target.replaceChildren(img);const credit=document.getElementById('photo-credit');if(credit){const a=document.createElement('a');a.href=photo.source;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Wikimedia Commons · '+photo.license;credit.replaceChildren(a)}}
+
+export function journey(step,t){
+ const points=Array.from({length:11},(_,i)=>({x:30+i*54,y:48+16*Math.sin(i*Math.PI/3)}));
+ const route=points.slice(1).map((p,i)=>{
+  const from=points[i], middle=(from.x+p.x)/2;
+  return `C ${middle} ${from.y}, ${middle} ${p.y}, ${p.x} ${p.y}`;
+ });
+ const start=`M ${points[0].x} ${points[0].y}`;
+ const current=points[step];
+ return `<div class="journey"><div class="journey-meta"><span>${t.departure}</span><strong>${step+1} / 11</strong><span>${t.arrival}</span></div>
+ <svg viewBox="0 0 600 84" aria-hidden="true">
+ <path class="trail" d="${start} ${route.join(' ')}"/><path class="done" d="${start} ${route.slice(0,step).join(' ')}"/>
+ ${points.map((p,i)=>`<circle class="dot ${i<=step?'passed':''}" cx="${p.x}" cy="${p.y}" r="6"/>`).join('')}
+ <g transform="translate(${current.x} ${current.y-17})"><path class="plane" d="M-13 -2 L13 -9 L4 11 L-1 3 Z"/><path stroke="white" stroke-width="1.1" d="M-1 3 L13 -9"/></g></svg></div>`;
+}
+export function postcard(step,t){
+ return `<aside class="postcard"><div class="postcard-photo" id="postcard-photo"></div><div class="postcard-copy"><span class="tag">${t.explore}</span><strong>${postcards[step][0]}</strong><div id="photo-credit"></div></div></aside>`;
+}
+export async function hydratePostcard(step){
+ const [place,,term]=postcards[step];
+ const target=document.getElementById('postcard-photo');
+ const credit=document.getElementById('photo-credit');
+ const photo=await getPhoto(term,postcardPhotoRule(step));
+ if(!target?.isConnected||!photo)return;
+ const img=new Image();
+ img.alt=place;
+ img.onload=()=>{
+  if(!target.isConnected)return;
+  target.replaceChildren(img);
+  const link=document.createElement('a');
+  link.href=photo.source;
+  link.target='_blank';
+  link.rel='noopener noreferrer';
+  link.textContent=(photo.author?photo.author+' · ':'')+'Wikimedia Commons · '+photo.license;
+  credit.replaceChildren(link);
+ };
+ img.src=photo.url;
+}
 export {postcards};
