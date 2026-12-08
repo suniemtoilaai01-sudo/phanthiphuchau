@@ -40,7 +40,6 @@
   "places": "Địa điểm đã đến (chọn nhiều)",
   "yes": "Có",
   "no": "Không",
-  "unknown": "Không biết / Chưa đủ thông tin",
   "never": "Chưa từng tìm kiếm thông tin",
   "unsure": "Chưa có địa điểm cụ thể",
   "q6": [
@@ -50,5 +49,6 @@
     "Người dân Việt Nam thân thiện.",
     "Người nổi tiếng và influencer ảnh hưởng đến nhận thức của tôi về Việt Nam.",
     "Tôi quan tâm đến văn hóa đại chúng Việt Nam."
-  ]
+  ],
+  "q6Instruction": "Vui lòng chọn mức độ đồng ý từ 1 đến 5 cho từng nhận định."
 }
