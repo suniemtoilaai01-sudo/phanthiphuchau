@@ -50,6 +50,8 @@ export async function getPhoto(term,match){
    const info=page.imageinfo?.[0],license=info?.extmetadata?.LicenseShortName?.value||'';
    const title=String(page.title||'').replace(/^File:/,'').replace(/[_-]/g,' ');
    if(match&&!match.test(title))continue;
+   // A Phú Quốc airport or terminal photo is not a suitable beach/island postcard.
+   if(term==='Phu Quoc island Vietnam' && (!/\b(beach|bãi biển|coast|shore|sea|biển|island|đảo)\b/i.test(title) || /\b(airport|airfield|terminal|sân bay|aerodrome)\b/i.test(title)))continue;
    if(info?.mime?.startsWith('image/')&&photoLicense.test(license.replace(/\s+/g,'-'))&&info.thumburl)
     return {url:info.thumburl,source:info.descriptionurl,license,title:page.title};
   }
