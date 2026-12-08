@@ -11,9 +11,17 @@ export async function saveSurvey(payload) {
       method: 'POST', headers: {'Content-Type':'application/json'},
       body: JSON.stringify(payload), signal: controller.signal
     });
-    if (!response.ok) throw new Error('SAVE_FAILED');
-    const result = await response.json();
-    if (result?.saved !== true) throw new Error('SAVE_FAILED');
+    const result = await response.json().catch(() => null);
+    if (!response.ok || result?.saved !== true) {
+      const code = result?.error;
+      const safeCodes = ['FORBIDDEN', 'METHOD', 'NOT_CONFIGURED', 'CONTENT_TYPE', 'TOO_LARGE', 'INVALID_JSON', 'INVALID', 'CAPTCHA_UNAVAILABLE', 'CAPTCHA_FAILED', 'STORAGE_FAILED', 'STORAGE_REJECTED', 'SUBMISSION_FAILED'];
+      const error = new Error('SAVE_FAILED');
+      error.saveCode = safeCodes.includes(code) ? code : 'HTTP_' + response.status;
+      throw error;
+    }
     return result;
+  } catch (error) {
+    if (!error.saveCode) error.saveCode = controller.signal.aborted ? 'TIMEOUT' : 'NETWORK';
+    throw error;
   } finally { clearTimeout(timeout); }
 }
