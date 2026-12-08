@@ -1,6 +1,6 @@
 import {journey,postcard,hydratePostcard} from './journey.js';
 import {startDiscover} from './discover.js';
-import {saveSurvey, isSubmissionConfigured} from './supabase.js';
+import {saveSurvey, isSubmissionConfigured} from './supabase.js?v=save-diagnostics';
 // Production submissions are enabled only after an Edge Function URL is configured.
 const TURNSTILE_SITE_KEY='0x4AAAAAAGlW3DinNjxHRNif'; // Public site key only, never the secret key.
 const languages=['ko','en','vi','zh-CN','mn','hi','ne','my','km'];
@@ -90,7 +90,7 @@ async function advance(){
   const payload={schema_version:1,language:lang,answers:structuredClone(answers),captcha_token:captchaToken};
   await saveSurvey(payload);
   finished=true;step=11;render();
- }catch(_){errorEl.textContent=saveFailure();button.disabled=false;captchaToken='';if(window.turnstile&&captchaWidget!==null)window.turnstile.reset(captchaWidget)}
+ }catch(error){errorEl.textContent=saveFailure()+(error.saveCode?' ['+error.saveCode+']':'');button.disabled=false;captchaToken='';if(window.turnstile&&captchaWidget!==null)window.turnstile.reset(captchaWidget)}
  finally{busy=false}
 }
 async function setLanguage(next){if(!languages.includes(next))return;if(step===-1&&document.getElementById('name'))answers.name=document.getElementById('name').value;if(step===9||step===10){const field=document.getElementById('q'+(step+1));if(field)answers['q'+(step+1)]=field.value}if(stopDiscover){stopDiscover();stopDiscover=null}const r=await fetch('./locales/'+next+'.json');if(!r.ok)throw Error('translation missing');t=await r.json();lang=next;render()}
