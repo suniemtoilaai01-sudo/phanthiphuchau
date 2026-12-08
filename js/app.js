@@ -25,7 +25,7 @@ Object.assign(labels.attractions,{my:['သဘာဝရှုခင်း','အ�
 Object.assign(labels.sources,{my:['YouTube','လူမှုကွန်ရက်','မိသားစု/မိတ်ဆွေ','ရုပ်မြင်သံကြား','သတင်း','ဘလော့ဂ်/အွန်လိုင်းအသိုင်းအဝိုင်း','မရှာဖူးပါ'],km:['YouTube','បណ្តាញសង្គម','គ្រួសារ/មិត្តភក្តិ','ទូរទស្សន៍','ព័ត៌មាន','ប្លុក/សហគមន៍អនឡាញ','មិនដែលស្វែងរក']});
 Object.assign(labels.cities,{my:['ဒါနန်း','ညာချန်း','ဖူကွတ်','ဟိုချီမင်း','ဟနွိုင်း','ဒါလတ်','အခြား','မသတ်မှတ်ရသေး'],km:['ដាណាង','ញ៉ាត្រាង','ភូកុក','ហូជីមិញ','ហាណូយ','ដាឡាត់','ផ្សេងទៀត','មិនទាន់កំណត់']});
 
-let captchaWidget=null,captchaToken='';
+let captchaWidget=null,captchaToken='',captchaScript=null;
 let lang='ko',t={},step=-2,busy=false,finished=false;let stopDiscover=null;const answers={name:'',nationality:'',q1:null,q2:null,q2Purpose:null,q2Places:[],q3:null,q4:[],q5:[],q6:[null,null,null,null,null,null],q7:[],q8:[],q9:null,q10:'',q11:''};const app=document.getElementById('app'),select=document.getElementById('lang');
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const opts=(key,multi=false,max=0,selected=[],group=key)=>{let d=labels[key],arr=d[lang]||d.en;return '<div class="choices">'+d.codes.map((code,i)=>'<label class="choice"><input type="'+(multi?'checkbox':'radio')+'" name="'+esc(group)+'" value="'+esc(code)+'" '+(multi?selected.includes(code)?'checked':'':selected===code?'checked':'')+' data-key="'+key+'" data-max="'+max+'"><span>'+esc(arr[i])+'</span></label>').join('')+'</div>'};
@@ -34,18 +34,43 @@ const textArea=(key)=>'<textarea id="'+key+'" maxlength="1000" placeholder="1–
 const submitText=()=>({ko:'응답 제출',en:'Submit responses',vi:'Gửi câu trả lời','zh-CN':'提交问卷',mn:'Хариулт илгээх',hi:'उत्तर भेजें',ne:'उत्तर पठाउनुहोस्',my:'အဖြေများ ပို့ရန်',km:'ផ្ញើចម្លើយ'})[lang]||'Submit responses';
 const saveFailure=()=>({ko:'저장에 실패했습니다. 답변은 유지됩니다. 다시 시도해 주세요.',en:'Could not save. Your answers are retained; please try again.',vi:'Chưa lưu được câu trả lời. Nội dung vẫn được giữ, vui lòng thử lại.','zh-CN':'保存失败，答案已保留，请重试。',mn:'Хадгалж чадсангүй. Хариултууд хэвээр байна. Дахин оролдоно уу.',hi:'सहेजा नहीं जा सका। आपके उत्तर सुरक्षित हैं, फिर प्रयास करें।',ne:'सुरक्षित गर्न सकिएन। उत्तर यथावत् छन्, फेरि प्रयास गर्नुहोस्।',my:'သိမ်းဆည်း၍ မရပါ။ အဖြေများကို ထိန်းထားပါသည်။ ထပ်ကြိုးစားပါ။',km:'មិនអាចរក្សាទុកបានទេ។ ចម្លើយនៅតែមាន សូមព្យាយាមម្ដងទៀត។'})[lang]||'Save failed';
 const notConfigured=()=>({ko:'설문 제출 서버가 아직 설정되지 않았습니다.',en:'Survey submission is not configured yet.',vi:'Chưa cấu hình máy chủ lưu câu trả lời.','zh-CN':'尚未配置问卷提交服务器。',mn:'Судалгааны серверийг тохируулаагүй байна.',hi:'सर्वेक्षण सबमिशन सर्वर अभी कॉन्फ़िगर नहीं है।',ne:'सर्वेक्षण सर्भर अझै सेट गरिएको छैन।',my:'စစ်တမ်းတင်သွင်းမှု ဆာဗာကို မသတ်မှတ်ရသေးပါ။',km:'ម៉ាស៊ីនមេបញ្ជូនចម្លើយមិនទាន់បានកំណត់ទេ។'})[lang]||'Not configured';
-function render(){document.documentElement.lang=lang;document.getElementById('langLabel').textContent='Language';select.value=lang;let content='';
+function render(){
+ if(captchaWidget!==null)window.turnstile.remove(captchaWidget);
+ captchaWidget=null;
+ captchaToken='';
+ document.documentElement.lang=lang;document.getElementById('langLabel').textContent='Language';select.value=lang;let content='';
 if(step===-2){content='<section class="panel hero"><p class="tag">VIETNAM THROUGH YOUR EYES</p><h1>'+esc(t.intro)+'</h1><p>'+esc(t.desc)+'</p><p>'+esc(t.purpose)+'</p><p>'+esc(t.privacy)+'</p><p class="muted">'+esc(t.duration)+'</p><button id="start">'+esc(t.start)+'</button></section>'}
 else if(step===-1){content='<section class="panel"><p class="tag">INFO</p><h2>'+esc(t.anonymous)+'</h2><label>'+esc(t.name)+'<input id="name" type="text" maxlength="80" autocomplete="off" value="'+esc(answers.name)+'"></label><fieldset><legend>'+esc(t.nationality)+'</legend>'+opts('nationality',false,0,answers.nationality)+'</fieldset><div class="actions"><button class="secondary" id="back">'+esc(t.back)+'</button><button id="next">'+esc(t.next)+'</button></div></section>'}
 else if(step>=0&&step<=10){const i=step;let body='';if(i===0)body=opts('age',false,0,answers.q1);if(i===1){body='<div class="choices">'+['yes','no'].map(v=>'<label class="choice"><input type="radio" name="visited" value="'+v+'" '+(answers.q2===v?'checked':'')+'>'+esc(t[v])+'</label>').join('')+'</div>';if(answers.q2==='yes')body+='<div class="sub"><fieldset><legend>'+esc(t.purposeVisit)+'</legend>'+opts('visitPurpose',false,0,answers.q2Purpose)+'</fieldset><fieldset><legend>'+esc(t.places)+'</legend>'+opts('places',true,0,answers.q2Places)+'</fieldset></div>'}if(i===2)body=scale('q3',answers.q3);if(i===3)body=opts('images',true,3,answers.q4);if(i===4)body=opts('attractions',true,3,answers.q5);if(i===5)body='<p class="muted">'+esc(t.q6Instruction||'모든 항목의 막대를 움직여 주세요.')+'</p>'+t.q6.map((s,j)=>'<div class="statement"><strong>'+String.fromCharCode(97+j)+'. '+esc(s)+'</strong>'+scale('q6_'+j,answers.q6[j])+'</div>').join('');if(i===6)body=opts('sources',true,0,answers.q7);if(i===7)body=opts('cities',true,2,answers.q8);if(i===8)body=scale('q9',answers.q9);if(i===9||i===10)body=textArea('q'+(i+1));content='<section class="panel">'+journey(i)+'<h2>'+esc(t.q[i])+'</h2>'+postcard(i)+body+(i===10?'<div id="captcha-widget" style="margin:20px 0"></div>':'')+'<p class="error" id="error" role="alert"></p><div class="actions"><button class="secondary" id="back">'+esc(t.back)+'</button><button id="next">'+esc(i===10?submitText():t.next)+'</button></div></section>'}
 else{content='<section class="panel"><h1>'+esc(t.discover)+'</h1><div id="discover-host"></div></section>'}
 app.innerHTML=content;document.getElementById('start')?.addEventListener('click',()=>{step=-1;render()});document.getElementById('back')?.addEventListener('click',()=>{step--;render()});document.getElementById('next')?.addEventListener('click',advance);document.querySelectorAll('input[type=radio],input[type=checkbox]').forEach(el=>el.addEventListener('change',()=>update(el)));if(step===9||step===10)document.getElementById('q'+(step+1)).value=answers['q'+(step+1)];if(step>=0&&step<=10)hydratePostcard(step);if(step===10)mountCaptcha();if(step===11){stopDiscover=startDiscover(document.getElementById('discover-host'),{skipLabel:t.skip,replayLabel:t.replay,thanks:t.thanks})}}
 function mountCaptcha(){
- captchaToken='';captchaWidget=null;
  if(!TURNSTILE_SITE_KEY)return;
- const mount=()=>{const node=document.getElementById('captcha-widget');if(!node||!window.turnstile)return;captchaWidget=window.turnstile.render(node,{sitekey:TURNSTILE_SITE_KEY,callback:token=>{captchaToken=token},'expired-callback':()=>{captchaToken=''},'error-callback':()=>{captchaToken=''}})};
+ const node=document.getElementById('captcha-widget');
+ const mount=()=>{
+  if(!node?.isConnected||captchaWidget!==null)return;
+  captchaWidget=window.turnstile.render(node,{
+   sitekey:TURNSTILE_SITE_KEY,
+   callback:token=>{if(node.isConnected)captchaToken=token},
+   'expired-callback':()=>{if(node.isConnected)captchaToken=''},
+   'error-callback':()=>{if(node.isConnected)captchaToken=''}
+  });
+ };
  if(window.turnstile){mount();return}
- const script=document.createElement('script');script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';script.async=true;script.defer=true;script.onload=mount;document.head.append(script);
+ if(!captchaScript){
+  captchaScript=new Promise((resolve,reject)=>{
+   const script=document.createElement('script');
+   script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+   script.async=true;
+   script.onload=resolve;
+   script.onerror=()=>{script.remove();reject()};
+   document.head.append(script);
+  }).catch(()=>{captchaScript=null});
+ }
+ captchaScript.then(()=>{
+  if(window.turnstile)mount();
+  else if(node?.isConnected)document.getElementById('error').textContent=saveFailure();
+ });
 }
 function update(el){if(step===-1){answers.nationality=el.value;return}if(step===0)answers.q1=el.value;if(step===1){if(el.name==='visited'){answers.q2=el.value;if(el.value==='no'){answers.q2Purpose=null;answers.q2Places=[]}render()}else if(el.name==='visitPurpose')answers.q2Purpose=el.value;else answers.q2Places=checked('places')}if(step===2)answers.q3=Number(el.value);if(step===3||step===4||step===6||step===7){const k=({3:'q4',4:'q5',6:'q7',7:'q8'})[step],group=({3:'images',4:'attractions',6:'sources',7:'cities'})[step],max=({3:3,4:3,6:0,7:2})[step];let chosen=checked(group);if(group==='sources'&&chosen.includes('never'))chosen=el.value==='never'?['never']:chosen.filter(x=>x!=='never');if(group==='cities'&&chosen.includes('unsure'))chosen=el.value==='unsure'?['unsure']:chosen.filter(x=>x!=='unsure');if(max&&chosen.length>max){el.checked=false;document.getElementById('error').textContent=t.limit;return}answers[k]=chosen;document.querySelectorAll('input[name="'+group+'"]').forEach(x=>x.checked=chosen.includes(x.value));document.getElementById('error').textContent=''}if(step===5)answers.q6[Number(el.name.split('_')[1])]=Number(el.value);if(step===8)answers.q9=Number(el.value)}
 function checked(name){return [...document.querySelectorAll('input[name="'+name+'"]:checked')].map(x=>x.value)}
