@@ -31,12 +31,20 @@ figure{margin:0;min-width:0;border:1px solid #dce5e2;background:#fff;border-radi
 .heat{border-spacing:.28rem}.heat td{border-radius:.27rem;box-shadow:inset 0 2px #ffffff4a,inset 0 -3px #0f333129;background-image:linear-gradient(128deg,#ffffff29,transparent 44%)}.heat td.zero{box-shadow:inset 0 0 0 1px #e6ece9}.heat td:not(.zero):hover{outline:2px solid #9b3738;outline-offset:-2px}.context-card .ctx-line{filter:drop-shadow(0 2px 1px #0d4e483f)}.context-card .ctx-ring{filter:drop-shadow(0 1px 1px #773a343b)}.map-visual .vn-land,.map-visual .kr-land{filter:drop-shadow(0 2px 1px #19392b55)}
 @media(prefers-reduced-motion:no-preference){.heat td{transition:box-shadow .18s ease}.heat td:not(.zero):hover{box-shadow:inset 0 2px #ffffff58,inset 0 -3px #0f333149}}
 
-.presentation-toggle{min-height:39px;padding:.28rem .62rem;font-size:.82rem;background:#0c675d;color:white;border:1px solid #0c675d}.presentation-toggle[aria-pressed=true]{background:#173d4a}.presentation-bar{position:sticky;bottom:0;z-index:3;background:#102e3b;color:#f7faf3;border-top:1px solid #638980;padding:.55rem 0 max(.55rem,env(safe-area-inset-bottom));box-shadow:0 -.35rem 1.4rem #173b4233}.presentation-bar .wrap{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr) minmax(0,auto);gap:.4rem;align-items:center}.presentation-bar button{background:#28515a;color:#fff;border:1px solid #71928f;padding:.35rem .55rem;min-height:44px;font-size:.8rem}.presentation-bar button:last-child{background:#f5d588;color:#17363d;border-color:#f5d588}.presentation-bar button:disabled{opacity:.42}.presentation-bar output{text-align:center;min-width:0;font-weight:800;font-size:.8rem;overflow-wrap:anywhere}.slide-index{display:inline-block;color:#ffdc94;margin-right:.35em}.presentation-dots{display:flex;gap:.31rem;justify-content:center;margin-top:.26rem}.presentation-dots button{display:flex;align-items:center;justify-content:center;min-width:24px;min-height:29px;padding:0;border:0;background:transparent!important}.presentation-dots button::after{content:"";width:.46rem;height:.46rem;border-radius:50%;background:#80a69f}.presentation-dots button[aria-current=step]::after{background:#ffe091;outline:1px solid #ffe091;outline-offset:.13rem}.is-presenting .chapter{min-height:65vh;padding-block:clamp(1.5rem,5vw,3.3rem)}.is-presenting .ending{min-height:62vh}.is-presenting .rail .wrap{justify-content:space-between}.is-presenting .rail .wrap>a:not(:first-of-type){display:none}.is-presenting .chapter.waiting{opacity:1;transform:none}.is-presenting .slide-enter{animation:slide-in .33s ease-out both}@keyframes slide-in{from{opacity:0;transform:translateY(.5rem)}to{opacity:1;transform:none}}.heat button.cell-pick{width:100%;min-height:34px;padding:.12rem .09rem;border:0;border-radius:.2rem;background:transparent;color:inherit;font-size:inherit}.heat button.cell-pick[aria-pressed=true]{outline:2px solid #a23436;outline-offset:-2px}.heat .h3 button.cell-pick[aria-pressed=true],.heat .h4 button.cell-pick[aria-pressed=true]{outline-color:#ffe0a1}.heat-answer{margin-top:.45rem;padding:.5rem .7rem;background:#e9f3ee;border-left:3px solid #24776a;font-size:.87rem}.presentation-bar button:focus-visible,.presentation-toggle:focus-visible{outline:3px solid #e18d1e;outline-offset:2px}@media(prefers-reduced-motion:reduce){.is-presenting .slide-enter{animation:none}}
+.heat button.cell-pick{width:100%;min-height:34px;padding:.12rem .09rem;border:0;border-radius:.2rem;background:transparent;color:inherit;font-size:inherit}.heat button.cell-pick[aria-pressed=true]{outline:2px solid #a23436;outline-offset:-2px}.heat .h3 button.cell-pick[aria-pressed=true],.heat .h4 button.cell-pick[aria-pressed=true]{outline-color:#ffe0a1}.heat-answer{margin-top:.45rem;padding:.5rem .7rem;background:#e9f3ee;border-left:3px solid #24776a;font-size:.87rem}
+.q10-card{margin-top:1.2rem;background:#f8fcf7;border:1px solid #c5dbcf}.q10-mark{color:#853c37;font-weight:850;display:inline-block;margin:.32rem 0 0}.q10-card .q10-method{color:#4b6566;font-size:.84rem}.q10-card .insight{margin-top:.65rem}
+@media(prefers-reduced-motion:no-preference){
+ .data-awake .bar-rail i,.data-awake .split-line b{transform-origin:left center;animation:flow-width .76s cubic-bezier(.21,.69,.29,1) both}.data-awake .split-line b:first-child{transform-origin:right center}.data-awake .rowline:nth-child(2n) i{animation-delay:.07s}.data-awake .rowline:nth-child(3n) i{animation-delay:.14s}
+ .data-awake .pillar{transform-origin:center bottom;animation:flow-height .66s cubic-bezier(.21,.69,.29,1) both}.data-awake .col:nth-child(2n) .pillar{animation-delay:.08s}.data-awake .col:nth-child(3n) .pillar{animation-delay:.14s}
+ .lens-track i{transition:left .42s ease,outline .2s ease,box-shadow .24s ease}.lens-row[aria-pressed=true] .lens-track i{animation:point-beat .44s ease-out}
+ .data-awake .heat button.cell-pick{animation:tile-in .45s ease-out both}.data-awake .heat tr:nth-child(2n) button.cell-pick{animation-delay:.08s}.data-awake .heat tr:nth-child(3n) button.cell-pick{animation-delay:.15s}.heat button.cell-pick[aria-pressed=true]{animation:point-beat .36s ease-out}
+ @keyframes flow-width{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes flow-height{from{transform:scaleY(0)}to{transform:scaleY(1)}}@keyframes point-beat{50%{box-shadow:0 0 0 5px #bc453640}}@keyframes tile-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
-<div class="rail"><nav class="wrap" aria-label="이야기 탐색"><a href="#intro">베트남</a><a href="#love">호감도</a><a href="#appeal">매력</a><a href="#visit">방문 경험</a><a href="#intent">방문 의향</a><button type="button" id="presentation-toggle" class="presentation-toggle" aria-pressed="false">발표 모드</button></nav><div class="track" aria-hidden="true"><i></i></div></div>
+<div class="rail"><nav class="wrap" aria-label="이야기 탐색"><a href="#intro">베트남</a><a href="#love">호감도</a><a href="#appeal">매력</a><a href="#visit">방문 경험</a><a href="#intent">방문 의향</a></nav><div class="track" aria-hidden="true"><i></i></div></div>
 <main id="main">
 <header class="hero eco-hero" id="intro"><div class="wrap"><div class="eco-main">
 <div class="eco-copy"><span class="eyebrow">외국인의 눈에 비친 베트남</span><h1>왜 베트남일까?</h1><p>한국에서 유학하며, 다른 나라 사람들은 베트남을 어떻게 바라보는지 궁금해졌습니다. 설문 응답을 따라 호감, 매력, 방문 경험, 그리고 다음 여행의 가능성을 살펴봅니다.</p><p class="eco-status" id="eco-count"></p></div>
@@ -66,6 +74,9 @@ figure{margin:0;min-width:0;border:1px solid #dce5e2;background:#fff;border-radi
 <figure class="supp" aria-labelledby="stmt-title"><figcaption><h3 id="stmt-title">여섯 진술에 대한 동의 분포</h3><p>가로: 응답 비율(%) · 왼쪽 비동의 1~2점, 오른쪽 동의 4~5점 · 중립 3점은 별도 표기</p></figcaption><div id="statements"></div></figure>
 <p class="insight" id="visit-insight"></p><p class="bridge">호감도가 방문 계획과 함께 움직이는지도 살펴봅니다.</p></div></section>
 <section class="chapter" id="intent"><div class="wrap"><div class="chapter-gate"><header><span class="eyebrow">04 · 향후 방문 의향</span><h2>호감이 높으면 방문 의향도 높을까?</h2></header><div class="scene-model" aria-hidden="true"><div class="terrain"><i class="plinth"></i><i class="loop"></i><i class="block" style="--x:23%;--y:19%;--z:0.6rem;--depth:0.3rem"></i><i class="block" style="--x:42%;--y:19%;--z:0.72rem;--depth:0.3rem"></i><i class="block" style="--x:61%;--y:19%;--z:0.92rem;--depth:0.34040000000000004rem"></i><i class="block" style="--x:23%;--y:44%;--z:0.73rem;--depth:0.3rem"></i><i class="block" style="--x:42%;--y:44%;--z:1.15rem;--depth:0.4255rem"></i><i class="block gold" style="--x:61%;--y:44%;--z:1.75rem;--depth:0.6475rem"></i><i class="block" style="--x:23%;--y:69%;--z:0.55rem;--depth:0.3rem"></i><i class="block" style="--x:42%;--y:69%;--z:1rem;--depth:0.37rem"></i><i class="block" style="--x:61%;--y:69%;--z:1.32rem;--depth:0.4884rem"></i></div><span class="badge">향후 방문 의향</span></div></div><figure aria-labelledby="heat-title"><figcaption><h3 id="heat-title">호감도 × 향후 1년 내 방문 의향</h3><p>행: 호감도(점) · 열: 방문 의향(점) · 각 칸: 인원(명)</p></figcaption><div class="scroll-box" id="heat"></div></figure><p class="insight" id="intent-insight"></p>
+<figure class="q10-card" id="q10" aria-labelledby="q10-title"><figcaption><span class="q10-mark">Q10 · 자유응답</span><h3 id="q10-title">베트남에 대해 어떤 생각을 남겼을까?</h3><p>비어 있지 않은 자유응답을 읽고, 방문 또는 재방문 희망을 직접 표현한 응답을 집계했습니다.</p></figcaption>
+<div class="bars" id="q10-bars"></div><p class="insight" id="q10-insight"></p>
+<p class="q10-method">집계 기준: 베트남을 직접 가 보고 싶거나 다시 가고 싶다고 표현한 경우에 한해 응답당 한 번 계산했습니다. 나머지 응답에는 다른 주제와 의향이 드러나지 않은 짧은 응답이 함께 들어 있습니다.</p></figure>
 <figure class="context-card" id="travel-context" aria-labelledby="ctx-title">
  <figcaption><span class="eyebrow">외부 통계 · 방문 의향의 배경</span><h3 id="ctx-title">설문 밖의 베트남에는 얼마나 많은 방문이 있었을까?</h3><p>위 설문은 응답자의 향후 방문 의향을, 아래 공식 통계는 전국의 실제 외국인 입국 건수를 보여 줍니다. 두 수치는 모집단과 단위가 달라 서로의 전환율로 해석할 수 없습니다.</p></figcaption>
  <p class="ctx-unit">베트남 외국인 입국 추이 · 단위: 천 회</p>
@@ -87,7 +98,7 @@ figure{margin:0;min-width:0;border:1px solid #dce5e2;background:#fff;border-radi
 <li><a href="https://pudding.cool/resources">Scrollama</a> · 스크롤로 이어지는 장면</li>
 <li><a href="https://nightingaledvs.com/spotlight-do-you-feel-what-others-feel">Nightingale</a> · 퀴즈로 시작하는 설문 이야기</li>
 <li><a href="https://newsjel.ly/archives/newsjelly-report/15927">뉴스젤리</a> · 양방향 막대와 같은 계열의 두 색</li>
-</ul></details></div></footer><div class="presentation-bar" id="presentation-bar" hidden><nav class="wrap" aria-label="발표 장면 이동"><button type="button" id="slide-prev">← 이전 장면</button><div><output id="slide-state" aria-live="polite"></output><div class="presentation-dots" id="slide-dots" role="group" aria-label="장면 선택"></div></div><button type="button" id="slide-next">다음 장면 →</button></nav></div>
+</ul></details></div></footer>
 <noscript><p class="wrap">이 페이지의 차트와 퀴즈를 보려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
 <script>
 const DATA={"period":["2026-12-08","2026-12-09"],"pairs":[[3,3,2],[3,5,1],[4,4,5],[4,5,7],[5,4,2],[5,5,7]],"visits":[["no",3,2],["no",4,8],["no",5,4],["yes",3,1],["yes",4,4],["yes",5,5]],"images":{"n":24,"items":[["음식",11],["커피",9],["해변·리조트",9],["저렴한 비용",8],["맥주",2],["사람·친절함",3],["축구",4],["오토바이·도시 풍경",0],["기타",1]]},"appeals":{"n":24,"items":[["자연·풍경",16],["음식",9],["물가",3],["날씨",6],["휴양",4],["친절함",3],["지리적 거리",1],["서비스 편리성",0],["기타",2]]},"statements":[["베트남의 생활 및 여행 비용은 합리적이다.",[[2,1],[3,5],[4,10],[5,8]]],["베트남 음식은 가격 대비 가치가 높다.",[[3,9],[4,5],[5,10]]],["베트남의 경치는 방문하고 싶은 마음을 갖게 한다.",[[3,6],[4,4],[5,14]]],["베트남 사람들은 친절하다.",[[2,1],[3,3],[4,8],[5,12]]],["유명인과 인플루언서는 베트남에 대한 내 인식에 영향을 준다.",[[2,1],[3,4],[4,9],[5,10]]],["베트남 대중문화에 관심이 있다.",[[3,5],[4,4],[5,15]]]],"ages":[["20–29세",11],["30–39세",9],["기타·미응답",4]],"nations":[["기타·미응답",17],["한국",7]],"age":[["20–29세",3,2],["20–29세",4,6],["20–29세",5,3],["30–39세",3,1],["30–39세",4,3],["30–39세",5,5],["기타·미응답",4,3],["기타·미응답",5,1]],"nat":[["기타·미응답","no",11],["기타·미응답","yes",6],["한국","no",3],["한국","yes",4]],"cities":{"n":24,"items":[["다낭",6],["나트랑",4],["푸꾸옥",8],["호찌민",7],["하노이",10],["달랏",2],["기타",0],["아직 정하지 않음",0]]}};
@@ -262,6 +273,12 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
  },{threshold:.5});
  stageModels.forEach(model=>modelObserver.observe(model));
 }
+
+const q10={entered:21,explicitVisit:5};
+id('q10-bars').innerHTML=bar('방문·재방문 희망을 직접 언급',pct(q10.explicitVisit,q10.entered),q10.explicitVisit+'명',true)
+ +bar('그 외 기입 응답',pct(q10.entered-q10.explicitVisit,q10.entered),(q10.entered-q10.explicitVisit)+'명');
+id('q10-insight').textContent='자유응답을 적은 '+q10.entered+'명 중 '+q10.explicitVisit+'명은 베트남에 처음 가 보거나 다시 가고 싶다는 바람을 직접 표현했습니다. 점수로 본 방문 의향이 자유응답에서도 드러났습니다.';
+
 const chapters=[...document.querySelectorAll('.chapter')];
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
  document.documentElement.classList.add('reveal');
@@ -279,88 +296,19 @@ function progress(){
 }
 addEventListener('scroll',progress,{passive:true});progress();
 
-const slideToggle=id('presentation-toggle'), slideBar=id('presentation-bar');
-const slides=[
- {key:'intro',title:'여정의 시작',nodes:[id('intro'),document.querySelector('.overview')]},
- {key:'love',title:'베트남 호감도',nodes:[id('love')]},
- {key:'appeal',title:'베트남의 매력',nodes:[id('appeal')]},
- {key:'visit',title:'방문 경험',nodes:[id('visit')]},
- {key:'intent',title:'방문 의향',nodes:[id('intent')]},
- {key:'conclusion',title:'왜 베트남일까?',nodes:[id('conclusion')]},
- {key:'sources',title:'데이터와 출처',nodes:[id('sources')]}
-];
-const slideDots=id('slide-dots');
-let presenting=false, slideIndex=0;
-function slideFromHash(){
- const key=location.hash.slice(1);
- const index=slides.findIndex(slide=>slide.key===key||slide.nodes.some(node=>[...node.querySelectorAll('[id]')].some(target=>target.id===key)));
- return index<0?0:index;
-}
-function writeSlideUrl(){
- const url=new URL(location.href);
- if(presenting)url.searchParams.set('mode','slides');else url.searchParams.delete('mode');
- url.hash=presenting?slides[slideIndex].key:slides[slideIndex].key==='intro'?'':slides[slideIndex].key;
- history.replaceState(null,'',url);
-}
-function showSlide(index,{focus=true,updateUrl=true}={}){
- slideIndex=Math.max(0,Math.min(slides.length-1,index));
- slides.forEach((slide,i)=>slide.nodes.forEach(node=>{
-  node.hidden=presenting&&i!==slideIndex;
-  node.classList.remove('slide-enter');
- }));
- const slide=slides[slideIndex];
- if(presenting){
-  slide.nodes[0].classList.add('slide-enter');
-  id('slide-state').innerHTML='<span class="slide-index">'+(slideIndex+1)+' / '+slides.length+'</span>'+slide.title;
-  id('slide-prev').disabled=slideIndex===0;
-  id('slide-next').disabled=slideIndex===slides.length-1;
-  [...slideDots.children].forEach((button,i)=>{
-   if(i===slideIndex)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current');
-  });
-  window.scrollTo({top:0,behavior:'instant'});
-  if(focus){const heading=slide.nodes[0].querySelector('h1,h2,h3');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}}
- }
- if(updateUrl)writeSlideUrl();
-}
-slides.forEach((slide,index)=>{
- const button=document.createElement('button');
- button.type='button';
- button.setAttribute('aria-label',(index+1)+'장면 '+slide.title);
- button.onclick=()=>showSlide(index);
- slideDots.append(button);
-});
-function setPresentation(enabled,focus=true){
- const index=enabled?slideFromHash():slideIndex;
- presenting=enabled;
- document.body.classList.toggle('is-presenting',enabled);
- slideBar.hidden=!enabled;
- slideToggle.setAttribute('aria-pressed',String(enabled));
- slideToggle.textContent=enabled?'전체 페이지 보기':'발표 모드';
- showSlide(index,{focus});
- if(!enabled){
-  slides[index].nodes[0].scrollIntoView({block:'start',behavior:'instant'});
-  slideToggle.focus({preventScroll:true});
- }
-}
-slideToggle.onclick=()=>setPresentation(!presenting);
-id('slide-prev').onclick=()=>showSlide(slideIndex-1);
-id('slide-next').onclick=()=>showSlide(slideIndex+1);
-addEventListener('hashchange',()=>{if(presenting)showSlide(slideFromHash(),{updateUrl:false});});
-document.addEventListener('click',event=>{
- const link=event.target.closest('a[href^="#"]');
- if(!presenting||!link||event.defaultPrevented||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
- const index=slides.findIndex(slide=>link.hash==='#'+slide.key);
- if(index>=0){event.preventDefault();showSlide(index);}
-});
-document.addEventListener('keydown',event=>{
- if(!presenting||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
- if(event.key==='Escape'){event.preventDefault();setPresentation(false);return;}
- if(event.target.closest('button,input,select,textarea,summary,[contenteditable="true"]'))return;
- if(event.key==='ArrowRight'||event.key==='ArrowLeft'){
-  event.preventDefault();showSlide(slideIndex+(event.key==='ArrowRight'?1:-1));
- }
-});
-if(new URLSearchParams(location.search).get('mode')==='slides')setPresentation(true,false);
 
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const dataObserver=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(entry.isIntersecting){entry.target.classList.add('data-awake');dataObserver.unobserve(entry.target);}
+  }
+ },{threshold:.2});
+ document.querySelectorAll('.chapter figure').forEach(chart=>dataObserver.observe(chart));
+}
+const oldMode=new URL(location.href);
+if(oldMode.searchParams.get('mode')==='slides'){
+ oldMode.searchParams.delete('mode');
+ history.replaceState(null,'',oldMode);
+}
 </script>
 </body></html>
