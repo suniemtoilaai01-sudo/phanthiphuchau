@@ -81,19 +81,7 @@ figure{margin:0;min-width:0;border:1px solid #dce5e2;background:#fff;border-radi
 @media(max-width:570px){.nation-donut-layout{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.nation-donut-arc{transition:none}}
 </style>
-<style>
-.nation-map .map-explorer-viewport{perspective:1000px;transform-style:preserve-3d;transition:transform .3s ease,box-shadow .3s ease;will-change:transform}
-.nation-map .map-explorer-viewport.is-3d{box-shadow:0 19px 38px rgba(9,62,69,.19)}
-.nation-map .vn-land,.nation-map .kr-land{transition:filter .32s ease,stroke-width .32s ease,opacity .32s ease;cursor:pointer;transform-box:fill-box;transform-origin:center}
-.nation-map .vn-land.is-country-active,.nation-map .kr-land.is-country-active{filter:drop-shadow(0 0 7px #f6c65e) drop-shadow(0 0 13px #fff);stroke:#fff5c5;stroke-width:2.5}
-.nation-map .map-halo .ring.is-country-active{stroke:#f7d077;stroke-width:4;filter:drop-shadow(0 0 6px #e2b15c)}
-.nation-map .country-3d-controls{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.6rem 0}
-.nation-map .country-3d-controls button{border:1px solid #a2c3b8;border-radius:.5rem;background:#fff;color:#123b44;min-height:42px;padding:.5rem .8rem;cursor:pointer}
-.nation-map .country-3d-controls button[aria-pressed=true],.nation-map .country-3d-controls button[data-active=true]{background:#0b625d;color:#fff}
-.nation-map .country-3d-status{border-left:4px solid #0b786c;padding:.55rem .85rem;background:#edf6f1;margin:.6rem 0;min-height:3.1rem}
-.nation-map .map-visual .vn-land:focus-visible,.nation-map .map-visual .kr-land:focus-visible{outline:none;stroke:#f9c85d;stroke-width:4}
-@media(prefers-reduced-motion:reduce){.nation-map .map-explorer-viewport,.nation-map .vn-land,.nation-map .kr-land{transition:none!important;animation:none!important}}
-</style>
+
 <style>
 /* Geographic silhouette replaces the decorative hero islands. */
 .eco-scene .eco-lake,.eco-scene .eco-island,.eco-scene .eco-landmark{display:none!important}
@@ -111,23 +99,7 @@ figure{margin:0;min-width:0;border:1px solid #dce5e2;background:#fff;border-radi
 @media(max-width:650px){.eco-vietnam-model{width:39%;height:76%}.eco-vietnam-hint{bottom:2.6rem;font-size:.66rem}}
 @media(prefers-reduced-motion:reduce){.eco-vietnam-model{transition:none;transform:translate(-50%,-50%)!important}}
 </style>
-<style>
-.globe-explorer{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(210px,.8fr);gap:1rem;align-items:start;margin:.7rem 0}
-.globe-canvas{height:390px;max-width:100%;overflow:hidden;position:relative;background:radial-gradient(circle at 50% 42%,#235a66,#102f3b 75%);border-radius:.8rem;touch-action:pan-y}
-.globe-canvas canvas{display:block}
-.globe-side{display:grid;gap:.75rem}
-.globe-chart{width:100%;max-width:250px;margin:auto;display:block}
-.globe-side button,.globe-actions button{border:1px solid #9cbcb3;background:#fff;border-radius:.5rem;padding:.55rem .7rem;min-height:42px;color:#163c44;cursor:pointer}
-.globe-actions{display:flex;flex-wrap:wrap;gap:.5rem}
-.globe-actions button[aria-pressed=true]{background:#0b625d;color:#fff}
-.globe-info{padding:.75rem;background:#eaf4f0;border-left:4px solid #168477;border-radius:.25rem;min-height:4rem}
-.globe-legend{display:flex;gap:.7rem;flex-wrap:wrap;font-size:.83rem}
-.globe-legend span{display:flex;align-items:center;gap:.3rem}
-.globe-legend i{display:inline-block;width:.7rem;height:.7rem;border-radius:50%}
-.globe-fallback{padding:2rem 1rem;color:#effffb;text-align:center}
-@media(max-width:680px){.globe-explorer{grid-template-columns:1fr}.globe-canvas{height:320px}.globe-chart{max-width:200px}}
-@media(prefers-reduced-motion:reduce){.globe-canvas *{animation:none!important;transition:none!important}}
-</style>
+
 <style>
 .data-playground{padding:clamp(2rem,5vw,4rem) 0;background:linear-gradient(135deg,#eaf5ef,#f9fbf7);color:#173b43}
 .data-playground .dp-shell{border:1px solid #a9c9bd;border-radius:1.1rem;background:#fff;padding:clamp(1rem,3vw,2rem);box-shadow:0 16px 36px #0e4a4520}
@@ -149,6 +121,17 @@ figure{margin:0;min-width:0;border:1px solid #dce5e2;background:#fff;border-radi
 @media(max-width:500px){.dp-item{grid-template-columns:minmax(70px,110px) 1fr 55px;font-size:.83rem;gap:.35rem}}
 @media(prefers-reduced-motion:reduce){.dp-fill{transition:none}}
 </style>
+<style>
+/* Exam-focused presentation: retain only the Vietnam hero's subtle 3D silhouette. */
+.chapter .scene-model,.ending .scene-model{display:none!important}
+.chapter .chapter-gate,.ending .summary-gate{grid-template-columns:minmax(0,1fr)!important}
+.chapter .chapter-gate>header,.ending .summary-gate>div{max-width:780px}
+.nation-map .map-explorer-viewport{transform:none!important;box-shadow:none!important;perspective:none!important}
+.nation-map .map-explorer-viewport .map-visual{transition:transform .25s ease}
+.dp-item:focus-visible,.map-explorer-tabs button:focus-visible,.eco-node:focus-visible{outline:3px solid #bd751b;outline-offset:3px}
+@media(max-width:680px){.chapter,.ending{overflow-wrap:anywhere}.scroll-box{max-width:100%;overflow-x:auto}.map-explorer-tabs{max-width:100%}.eco-scene{min-height:19rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -159,7 +142,7 @@ figure{margin:0;min-width:0;border:1px solid #dce5e2;background:#fff;border-radi
 <figure class="eco-scene" id="eco-scene"><div class="eco-platform" aria-hidden="true"><i class="eco-track"></i><i class="eco-track secondary"></i><i class="eco-lake"></i><i class="eco-island i1"></i><i class="eco-island i2"></i><i class="eco-island i3"></i><i class="eco-island i4"></i></div><i class="eco-signal" aria-hidden="true"></i><div class="eco-landmark" aria-hidden="true">VIETNAM</div>
 <nav class="eco-nodes" aria-label="설문 이야기 탐색"><a class="eco-node n1" data-step="01" href="#love">호감도</a><a class="eco-node n2" data-step="02" href="#appeal">매력</a><a class="eco-node n3" data-step="03" href="#visit">방문 경험</a><a class="eco-node n4" data-step="04" href="#intent">방문 의향</a></nav><figcaption>관심 있는 지점을 눌러 이야기로 이동하세요.</figcaption></figure>
 </div><section class="quiz" aria-labelledby="quiz-title"><h3 id="quiz-title">베트남 호감도, 몇 점일까요?</h3><p>응답자의 평균 호감도를 1~5점 중에서 골라 보세요.</p><div class="quiz-buttons" id="quiz"></div><p aria-live="polite" id="quiz-result">선택하면 전체 호감도 결과를 공개합니다.</p></section></div></header>
-<section class="overview"><div class="wrap"><h3>설문 개요</h3><div class="meta" id="overview"></div><p class="bridge">먼저 응답자들이 베트남에 얼마나 호감을 느끼는지 살펴봅니다.</p></div></section>
+<section class="overview"><div class="wrap"><h3>설문 개요</h3><div class="meta" id="overview"></div><p class="bridge">먼저 응답자들이 베트남에 얼마나 호감을 느끼는지 살펴봅니다.</p><p class="limits" style="font-size:.88rem">자료 검증 안내: 아래 수치는 사이트에 포함된 집계 자료입니다. 제출 전 원본 설문 파일과 응답 수·조사 기간·문항별 집계를 대조해야 합니다. 외부 통계는 출처의 원표와 단위까지 확인하세요.</p></div></section>
 <section class="chapter" id="love"><div class="wrap"><div class="chapter-gate"><header><span class="eyebrow">01 · 호감도</span><h2>베트남을 얼마나 좋아할까?</h2></header><div class="scene-model" aria-hidden="true"><div class="terrain"><i class="plinth"></i><i class="block" style="--x:12%;--y:40%;--z:0.4rem;--depth:0.3rem"></i><i class="block" style="--x:28%;--y:40%;--z:0.48rem;--depth:0.3rem"></i><i class="block" style="--x:44%;--y:40%;--z:0.85rem;--depth:0.3145rem"></i><i class="block gold" style="--x:60%;--y:40%;--z:1.7rem;--depth:0.629rem"></i><i class="block" style="--x:76%;--y:40%;--z:1.45rem;--depth:0.5365rem"></i></div><span class="badge">호감도</span></div></div><div class="grid">
 <figure aria-labelledby="love-title" aria-describedby="love-axis"><figcaption><h3 id="love-title">베트남 호감도 분포</h3><p id="love-axis">가로: 호감도 점수 · 세로: 응답자 수(명)</p></figcaption><div class="filter"><label for="ages">연령대</label><select id="ages"></select></div><div class="figure-data" id="love-chart"><p>퀴즈에서 점수를 고르면 결과가 표시됩니다.</p></div></figure>
 
@@ -204,7 +187,7 @@ figure{margin:0;min-width:0;border:1px solid #dce5e2;background:#fff;border-radi
 <p><strong>개인정보:</strong> 이름, 이메일, 전화번호, 응답자 식별자는 공개하지 않습니다. 자유응답 인용문은 실제 원문과 번역 및 비식별 처리 여부를 제출 전에 확인해야 합니다.</p>
 </section>
 </main>
-<footer id="sources"><div class="wrap"><h2>데이터와 참고 자료</h2><div class="meta" id="overview-end"></div><p><small>문항별 유효 응답을 분모로 사용했습니다. 동일한 원본 기록은 한 번만 집계했습니다. 연령대·국적은 공개용으로 범주를 통합했습니다. 원본과 대조하여 집계의 정확성을 확인해야 합니다. 응답자별 원본 기록과 자유서술은 공개 자료에 포함하지 않았습니다.</small></p>
+<footer id="sources"><div class="wrap"><h2>데이터와 참고 자료</h2><div class="meta" id="overview-end"></div><p><small>문항별 유효 응답을 분모로 사용했습니다. 동일한 원본 기록은 한 번만 집계했습니다. 연령대·국적은 공개용으로 범주를 통합했습니다. 원본과 대조하여 집계의 정확성을 확인해야 합니다. 응답자별 원본 기록은 공개 자료에 포함하지 않았습니다. Q10에는 익명화된 자유서술 발췌 1건이 표시됩니다. 제출 전 원본 응답과 대조하여 익명화 및 번역의 정확성을 확인해야 합니다.</small></p>
 <details open><summary>시각화 레퍼런스와 적용 요소</summary><ul>
 <li><a href="https://yougov.com/en-gb/trackers/fame-and-popularity-vietnam">YouGov</a> · 연령대별 호감도 전환</li>
 <li><a href="https://www.pewresearch.org/race-and-ethnicity/2023/07/19/vietnamese-americans-views-of-vietnam-and-other-places/">Pew · 베트남 인식</a> · 전체 요약 후 집단 비교</li>
@@ -225,7 +208,7 @@ const summary=bins=>{const n=sum(bins.map(r=>r[1]));return {n,mean:n?sum(bins.ma
 const binsAt=(rows,k)=>scores.map(s=>[s,sum(rows.filter(r=>r[k]===s).map(r=>r.at(-1)))]);
 const love=binsAt(DATA.pairs,0), intent=binsAt(DATA.pairs,1), avg=summary(love), total=sum(DATA.pairs.map(r=>r[2]));
 const means=mean=>mean===null?'—':mean.toFixed(2)+'점';
-const meta='<p><strong>응답</strong> '+total+'명 (사이트 내 집계)</p><p><strong>기간</strong> '+DATA.period.join(' ~ ')+' (한국 시간 · 원본 응답 기록과 대조 필요)</p><p><strong>대상</strong> 설문 링크에 자발적으로 응답한 외국인 · 비확률 편의표본</p>';
+const meta='<p><strong>응답</strong> '+total+'명 (사이트 내 집계)</p><p><strong>기간</strong> '+DATA.period.join(' ~ ')+' (한국 시간 · 제출 전 원본 응답 기록과 대조 필요)</p><p><strong>대상</strong> 설문 링크에 자발적으로 응답한 외국인 · 비확률 편의표본</p>';
 id('overview').innerHTML=meta;id('overview-end').innerHTML=meta;
 const table=(titles,rows)=>'<details><summary>데이터 표 보기</summary><div class="scroll-box" tabindex="0" role="region" aria-label="데이터 표"><table><thead><tr>'+titles.map(t=>'<th scope="col">'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr><th scope="row">'+r[0]+'</th>'+r.slice(1).map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></details>';
 const ranking=items=>[...items].sort((a,b)=>b[1]-a[1]);
@@ -563,46 +546,7 @@ tab.onclick=show;
 for(const b of Array.from(tabs.children)){if(b===tab)continue;b.addEventListener('click',()=>{panel.hidden=true;tab.setAttribute('aria-selected','false')})}
 })();
 </script>
-<script>
-(function(){
-const fig=document.querySelector('.nation-map'),viewport=fig?.querySelector('.map-explorer-viewport'),svg=fig?.querySelector('.map-visual');
-if(!fig||!viewport||!svg||fig.querySelector('.country-3d-controls'))return;
-const vn=svg.querySelector('.vn-land'),kr=svg.querySelector('.kr-land');
-if(!vn||!kr)return;
-const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
-let enabled=!reduce.matches,active='vn';
-const controls=document.createElement('div');controls.className='country-3d-controls';
-const toggle=document.createElement('button');toggle.type='button';toggle.textContent='3D 효과';toggle.setAttribute('aria-pressed',String(enabled));
-const vnButton=document.createElement('button');vnButton.type='button';vnButton.textContent='베트남 · 설문 주제';
-const krButton=document.createElement('button');krButton.type='button';krButton.textContent='한국 · 응답자 7명';
-controls.append(toggle,vnButton,krButton);
-const zoom=fig.querySelector('.map-zoom-controls');zoom.after(controls);
-const status=document.createElement('p');status.className='country-3d-status';status.setAttribute('aria-live','polite');controls.after(status);
-function tilt(x,y){viewport.style.transform=enabled?'rotateX('+x+'deg) rotateY('+y+'deg)':'none';viewport.classList.toggle('is-3d',enabled)}
-function select(country){
- active=country;
- vn.classList.toggle('is-country-active',country==='vn');kr.classList.toggle('is-country-active',country==='kr');
- svg.querySelector('.map-halo .ring')?.classList.toggle('is-country-active',country==='vn');
- vnButton.dataset.active=String(country==='vn');krButton.dataset.active=String(country==='kr');
- status.textContent=country==='vn'?'베트남 · 설문에서 평가하는 국가입니다. 국적별 응답자 수와 구분됩니다.':'한국 · 공개된 국적 집계 7명 / 총 24명 (29.2%).';
- if(!reduce.matches){const el=country==='vn'?vn:kr;el.animate([{filter:'brightness(1.8) drop-shadow(0 0 15px #ffd78a)'},{filter:'brightness(1) drop-shadow(0 0 7px #f6c65e)'}],{duration:700,easing:'ease-out'})}
-}
-for(const [el,country] of [[vn,'vn'],[kr,'kr']]){
- el.setAttribute('tabindex','0');el.setAttribute('role','button');el.setAttribute('aria-label',country==='vn'?'베트남, 설문 주제':'한국, 응답자 7명');
- el.addEventListener('click',()=>select(country));
- el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(country)}});
-}
-vnButton.onclick=()=>select('vn');krButton.onclick=()=>select('kr');
-toggle.onclick=()=>{enabled=!enabled;toggle.setAttribute('aria-pressed',String(enabled));tilt(0,0)};
-viewport.addEventListener('pointermove',e=>{if(!enabled||reduce.matches||e.pointerType==='touch'||e.buttons)return;const b=viewport.getBoundingClientRect();const x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;tilt(-y*9,x*11)});
-viewport.addEventListener('pointerleave',()=>tilt(0,0));
-viewport.addEventListener('focusout',()=>tilt(0,0));
-reduce.addEventListener?.('change',e=>{if(e.matches){enabled=false;toggle.setAttribute('aria-pressed','false');tilt(0,0)}});
-const donut=fig.querySelector('#nation-donut-panel');
-if(donut){const observer=new MutationObserver(()=>{if(!donut.hidden){const legend=[...donut.querySelectorAll('.nation-donut-legend button')];legend.forEach(b=>{if(b.dataset.countryLink)return;b.dataset.countryLink='1';b.addEventListener('click',()=>{if(b.textContent.includes('한국'))select('kr')})})}});observer.observe(donut,{attributes:true,attributeFilter:['hidden']});}
-select('vn');tilt(0,0);
-})();
-</script>
+
 <script>
 (function(){
 const scene=document.getElementById('eco-scene');
@@ -623,74 +567,7 @@ scene.addEventListener('pointerleave',()=>{model.style.setProperty('--vn-y','0de
 model.addEventListener('focus',()=>{model.style.setProperty('--vn-y','12deg')});model.addEventListener('blur',()=>{model.style.setProperty('--vn-y','0deg')});
 })();
 </script>
-<script>
-(function(){
-const fig=document.querySelector('.nation-map'),tabs=fig?.querySelector('.map-explorer-tabs'),donut=fig?.querySelector('#nation-donut-panel');
-if(!fig||!tabs||!donut||document.getElementById('nation-tab-globe'))return;
-const panel=document.createElement('div');panel.className='map-explorer-panel';panel.id='nation-globe-panel';panel.setAttribute('role','tabpanel');panel.hidden=true;donut.after(panel);
-const tab=document.createElement('button');tab.id='nation-tab-globe';tab.type='button';tab.setAttribute('role','tab');tab.setAttribute('aria-controls',panel.id);tab.setAttribute('aria-selected','false');tab.textContent='3D Globe';tabs.prepend(tab);
-const layout=document.createElement('div');layout.className='globe-explorer';panel.append(layout);
-const canvas=document.createElement('div');canvas.className='globe-canvas';canvas.setAttribute('aria-label','회전 가능한 세계 3D 지구본');layout.append(canvas);
-const side=document.createElement('div');side.className='globe-side';layout.append(side);
-const heading=document.createElement('strong');heading.textContent='국적별 응답 분포 · 24명';side.append(heading);
-const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 240 240');svg.setAttribute('class','globe-chart');svg.setAttribute('role','img');svg.setAttribute('aria-label','한국 7명, 기타 미응답 17명');side.append(svg);
-const total=DATA.nations.reduce((a,r)=>a+Number(r[1]||0),0),korea=Number(DATA.nations.find(r=>r[0]==='한국')?.[1]||0),other=total-korea,percent=total?(100*korea/total).toFixed(1):'0.0';
-function circle(color,dash,offset){const c=document.createElementNS(ns,'circle');for(const [k,v] of Object.entries({cx:120,cy:120,r:82,fill:'none',stroke:color,'stroke-width':28,'stroke-dasharray':dash,'stroke-dashoffset':offset,transform:'rotate(-90 120 120)'}))c.setAttribute(k,v);svg.append(c);return c}
-const circumference=2*Math.PI*82;circle('#e5a353',circumference+' '+circumference,'0');const krArc=circle('#08766b',(circumference*korea/Math.max(1,total))+' '+circumference,'0');
-const num=document.createElementNS(ns,'text');num.setAttribute('x','120');num.setAttribute('y','118');num.setAttribute('text-anchor','middle');num.setAttribute('font-size','34');num.setAttribute('font-weight','800');num.setAttribute('fill','#173c44');num.textContent=total;svg.append(num);
-const small=document.createElementNS(ns,'text');small.setAttribute('x','120');small.setAttribute('y','142');small.setAttribute('text-anchor','middle');small.setAttribute('font-size','12');small.setAttribute('fill','#46616b');small.textContent='전체 응답자';svg.append(small);
-const legend=document.createElement('div');legend.className='globe-legend';side.append(legend);
-const krLegend=document.createElement('button'),otherLegend=document.createElement('button');
-for(const [btn,color,label] of [[krLegend,'#08766b','한국 '+korea+'명'],[otherLegend,'#e5a353','기타·미응답 '+other+'명']]){
- btn.type='button';btn.style.cssText='display:flex;align-items:center;gap:.4rem;padding:.5rem;border:1px solid #a8c9bf;border-radius:.4rem;background:white;color:#163c44;cursor:pointer';
- const dot=document.createElement('i');dot.style.background=color;const txt=document.createElement('span');txt.textContent=label;btn.append(dot,txt);legend.append(btn);
-}
-const info=document.createElement('div');info.className='globe-info';info.setAttribute('aria-live','polite');side.append(info);
-const actions=document.createElement('div');actions.className='globe-actions';side.append(actions);
-const krBtn=document.createElement('button'),vnBtn=document.createElement('button'),resetBtn=document.createElement('button');
-krBtn.textContent='한국 선택';vnBtn.textContent='베트남 선택';resetBtn.textContent='전체 보기';actions.append(krBtn,vnBtn,resetBtn);
-const note=document.createElement('p');note.className='map-explorer-note';note.textContent='국가 경계: johan/world.geo.json (GitHub). 3D 지구본은 위치 탐색용이며, 색상은 국가별 응답자 수를 나타내지 않습니다. 기타·미응답 17명은 국가별로 배정하지 않습니다.';side.append(note);
-let globe=null,features=[],loaded=false,loading=null,selected=null,syncing=false;
-function isKr(n){return /^(South Korea|Republic of Korea|Korea, Republic of|대한민국)$/i.test(n)}
-function isVn(n){return /^(Vietnam|Viet Nam|베트남)$/i.test(n)}
-function nameOf(f){return f?.properties?.name||f?.properties?.ADMIN||f?.properties?.NAME||'국가'}
-function highlight(f){const n=nameOf(f);return isKr(n)?'#17d1ac':isVn(n)?'#f3b15b':'#638b91'}
-function selectCountry(name){
- selected=name;const koreaSelected=isKr(name),vietnamSelected=isVn(name);
- info.textContent=koreaSelected?'한국 · 설문 응답자 '+korea+'명 / '+total+'명 ('+percent+'%).':vietnamSelected?'베트남 · 설문 조사 대상 국가입니다. 베트남 국적 응답자 수는 별도로 공개되지 않았습니다.':name?'선택한 국가: '+name+' · 공개된 국적별 응답자 수는 확인할 수 없습니다.':'국가를 선택하거나 지구본을 회전해 보세요.';
- krBtn.setAttribute('aria-pressed',String(koreaSelected));vnBtn.setAttribute('aria-pressed',String(vietnamSelected));
- krArc.setAttribute('stroke-width',koreaSelected?'38':'28');krArc.style.opacity=koreaSelected?'1':'.85';krLegend.setAttribute('aria-pressed',String(koreaSelected));otherLegend.setAttribute('aria-pressed','false');
- if(globe){globe.polygonCapColor(f=>{const n=nameOf(f);return n===name?'#ffe4a0':highlight(f)});if(koreaSelected)globe.pointOfView({lat:36,lng:128,altitude:1.7},900);else if(vietnamSelected)globe.pointOfView({lat:16,lng:107,altitude:1.7},900)}
- if(koreaSelected){const original=[...donut.querySelectorAll('.nation-donut-legend button')].find(b=>b.textContent.includes('한국'));if(original&&!syncing){syncing=true;original.click();syncing=false}}
-}
-krBtn.onclick=()=>selectCountry('South Korea');vnBtn.onclick=()=>selectCountry('Vietnam');krLegend.onclick=()=>selectCountry('South Korea');otherLegend.onclick=()=>{selected=null;krArc.setAttribute('stroke-width','28');krArc.style.opacity='.4';krLegend.setAttribute('aria-pressed','false');otherLegend.setAttribute('aria-pressed','true');info.textContent='기타·미응답 '+other+'명: 개별 국적은 공개되지 않았으므로 지도에 배정할 수 없습니다.';globe?.polygonCapColor(highlight)};resetBtn.onclick=()=>{selectCountry(null);globe?.pointOfView({lat:21,lng:112,altitude:2.3},900)};
-function loadScript(url){return new Promise((resolve,reject)=>{if(typeof window.Globe==='function')return resolve();const script=document.createElement('script');script.src=url;script.onload=resolve;script.onerror=reject;document.head.append(script)})}
-async function initialize(){
- if(loaded)return Promise.resolve();if(loading)return loading;
- loading=(async()=>{
- try{
- info.textContent='3D 지구본을 불러오는 중입니다.';
- await loadScript('https://cdn.jsdelivr.net/npm/globe.gl@2.45.0/dist/globe.gl.min.js');
- const response=await fetch('https://raw.githubusercontent.com/johan/world.geo.json/master/countries.geo.json');
- if(!response.ok)throw Error('country boundaries unavailable');
- const geo=await response.json();features=geo.features||[];
- globe=window.Globe()(canvas).width(canvas.clientWidth).height(canvas.clientHeight).backgroundColor('rgba(0,0,0,0)').showAtmosphere(true).atmosphereColor('#6ccac0').atmosphereAltitude(.17).globeImageUrl('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg').polygonsData(features).polygonAltitude(f=>(isKr(nameOf(f))||isVn(nameOf(f)))?0.015:0.004).polygonCapColor(highlight).polygonSideColor(()=>'#1d5962').polygonStrokeColor(()=>'#9bbdb6').onPolygonClick(f=>selectCountry(nameOf(f))).polygonLabel(f=>'<div style="padding:6px;background:#123b44;color:white;border-radius:5px">'+nameOf(f).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'</div>');
- globe.pointOfView({lat:21,lng:112,altitude:2.3},0);
- globe.controls().autoRotate=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;globe.controls().autoRotateSpeed=.35;
- globe.controls().enablePan=false;
- const resize=new ResizeObserver(()=>{if(canvas.clientWidth&&globe){globe.width(canvas.clientWidth).height(canvas.clientHeight)}});resize.observe(canvas);
- selectCountry(null);loaded=true;
- }catch(e){loading=null;canvas.innerHTML='<div class="globe-fallback">3D 지구본을 불러올 수 없습니다. 인터넷 연결을 확인하거나 지도 Map 탭을 이용하세요.</div>';info.textContent='3D 지도 로딩에 실패했습니다. 원형 차트와 기존 지도는 계속 사용할 수 있습니다.'}
- })();return loading;
-}
-function show(){for(const p of fig.querySelectorAll('.map-explorer-panel'))p.hidden=p!==panel;fig.querySelector('.map-zoom-controls').hidden=true;fig.querySelector('.country-3d-controls').hidden=true;for(const b of tabs.children)b.setAttribute('aria-selected',String(b===tab));initialize()}
-tab.addEventListener('click',show);
-for(const b of tabs.children)if(b!==tab)b.addEventListener('click',()=>{panel.hidden=true;const c=fig.querySelector('.country-3d-controls');if(c)c.hidden=b.textContent.includes('지도')?false:true});
-const originalButtons=[...donut.querySelectorAll('.nation-donut-legend button')];originalButtons.forEach(b=>{b.addEventListener('click',()=>{if(b.textContent.includes('한국')){if(!syncing){selected='South Korea';if(globe)globe.polygonCapColor(f=>isKr(nameOf(f))?'#ffe4a0':highlight(f));}}else{selected=null;if(globe)globe.polygonCapColor(highlight);}})});
-krArc.setAttribute('tabindex','0');krArc.setAttribute('role','button');krArc.setAttribute('aria-label','한국 7명 선택');krArc.style.cursor='pointer';krArc.addEventListener('click',()=>selectCountry('South Korea'));krArc.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectCountry('South Korea')}});
 
-})();
-</script>
 <script>
 (function(){
 const parent=document.querySelector('#appeal');if(!parent||document.getElementById('data-playground')||typeof DATA==='undefined')return;
