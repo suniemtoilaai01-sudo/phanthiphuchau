@@ -94,6 +94,23 @@ figure{margin:0;min-width:0;border:1px solid #dce5e2;background:#fff;border-radi
 .nation-map .map-visual .vn-land:focus-visible,.nation-map .map-visual .kr-land:focus-visible{outline:none;stroke:#f9c85d;stroke-width:4}
 @media(prefers-reduced-motion:reduce){.nation-map .map-explorer-viewport,.nation-map .vn-land,.nation-map .kr-land{transition:none!important;animation:none!important}}
 </style>
+<style>
+/* Geographic silhouette replaces the decorative hero islands. */
+.eco-scene .eco-lake,.eco-scene .eco-island,.eco-scene .eco-landmark{display:none!important}
+.eco-scene .eco-platform{transform:rotateX(0deg) rotateZ(0deg) rotateY(0deg)!important;inset:6% 17% 9%;pointer-events:none}
+.eco-scene .eco-track{inset:8% 3%;transform:rotate(-18deg);opacity:.5}
+.eco-scene .eco-track.secondary{inset:18% 10%;transform:rotate(15deg);opacity:.65}
+.eco-vietnam-model{position:absolute;z-index:2;left:50%;top:50%;height:82%;width:37%;max-width:220px;transform:translate(-50%,-50%) rotateY(var(--vn-y,0deg)) rotateX(var(--vn-x,0deg));transform-style:preserve-3d;filter:drop-shadow(0 12px 12px #041d29a0);transition:transform .4s ease-out;pointer-events:auto}
+.eco-vietnam-model svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(6px 10px 0 #216d66) drop-shadow(5px 7px 0 #123f48)}
+.eco-vietnam-model .vn-hero-shape{fill:url(#vnHeroFill);stroke:#d7ffdb;stroke-width:1.8;vector-effect:non-scaling-stroke}
+.eco-vietnam-model .vn-hero-shape:hover{filter:brightness(1.18) drop-shadow(0 0 12px #d7ffb3)}
+.eco-vietnam-model .vn-hero-label{fill:#fff;font-size:18px;font-weight:900;letter-spacing:2px;paint-order:stroke;stroke:#15514a;stroke-width:3px;pointer-events:none}
+.eco-vietnam-model:focus-visible{outline:2px solid #ffe5a5;outline-offset:5px}
+.eco-scene .eco-signal{left:43%;top:35%;width:14%;height:22%;pointer-events:none}
+.eco-vietnam-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);z-index:4;color:#dff9e9;background:#12343bd9;border:1px solid #6caaa0;border-radius:1rem;padding:.2rem .7rem;font-size:.75rem;white-space:nowrap;pointer-events:none}
+@media(max-width:650px){.eco-vietnam-model{width:39%;height:76%}.eco-vietnam-hint{bottom:2.6rem;font-size:.66rem}}
+@media(prefers-reduced-motion:reduce){.eco-vietnam-model{transition:none;transform:translate(-50%,-50%)!important}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -539,6 +556,26 @@ reduce.addEventListener?.('change',e=>{if(e.matches){enabled=false;toggle.setAtt
 const donut=fig.querySelector('#nation-donut-panel');
 if(donut){const observer=new MutationObserver(()=>{if(!donut.hidden){const legend=[...donut.querySelectorAll('.nation-donut-legend button')];legend.forEach(b=>{if(b.dataset.countryLink)return;b.dataset.countryLink='1';b.addEventListener('click',()=>{if(b.textContent.includes('한국'))select('kr')})})}});observer.observe(donut,{attributes:true,attributeFilter:['hidden']});}
 select('vn');tilt(0,0);
+})();
+</script>
+<script>
+(function(){
+const scene=document.getElementById('eco-scene');
+const source=document.querySelector('.nation-map .map-visual .vn-land');
+if(!scene||!source||scene.querySelector('.eco-vietnam-model'))return;
+const ns='http://www.w3.org/2000/svg';
+const model=document.createElement('div');model.className='eco-vietnam-model';model.setAttribute('tabindex','0');model.setAttribute('role','img');model.setAttribute('aria-label','베트남의 실제 지도 경계에서 가져온 S자형 3D 스타일 지도');
+const svg=document.createElementNS(ns,'svg');svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+const defs=document.createElementNS(ns,'defs');const grad=document.createElementNS(ns,'linearGradient');grad.id='vnHeroFill';grad.setAttribute('x1','0');grad.setAttribute('y1','0');grad.setAttribute('x2','1');grad.setAttribute('y2','1');
+for(const [offset,color] of [['0%','#fff0a9'],['45%','#a3f0c5'],['100%','#36a99b']]){const stop=document.createElementNS(ns,'stop');stop.setAttribute('offset',offset);stop.setAttribute('stop-color',color);grad.append(stop)}defs.append(grad);svg.append(defs);
+const path=document.createElementNS(ns,'path');path.setAttribute('d',source.getAttribute('d'));path.setAttribute('class','vn-hero-shape');svg.append(path);
+model.append(svg);scene.append(model);
+try{const b=path.getBBox();const px=Math.max(8,b.width*.18),py=Math.max(8,b.height*.09);svg.setAttribute('viewBox',[b.x-px,b.y-py,b.width+px*2,b.height+py*2].join(' '))}catch(e){svg.setAttribute('viewBox','230 150 100 180')}
+const hint=document.createElement('div');hint.className='eco-vietnam-hint';hint.textContent='베트남 · S자형 지도';scene.append(hint);
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+scene.addEventListener('pointermove',e=>{if(reduced.matches||e.pointerType==='touch')return;const b=scene.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;model.style.setProperty('--vn-y',(x*19).toFixed(1));model.style.setProperty('--vn-x',(-y*13).toFixed(1))});
+scene.addEventListener('pointerleave',()=>{model.style.setProperty('--vn-y','0deg');model.style.setProperty('--vn-x','0deg')});
+model.addEventListener('focus',()=>{model.style.setProperty('--vn-y','12deg')});model.addEventListener('blur',()=>{model.style.setProperty('--vn-y','0deg')});
 })();
 </script>
 </body></html>
