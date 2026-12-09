@@ -68,6 +68,19 @@ figure{margin:0;min-width:0;border:1px solid #dce5e2;background:#fff;border-radi
 .map-explorer-note{font-size:.85rem;color:#4a6269}
 @media(prefers-reduced-motion:reduce){.map-explorer-viewport .map-visual,.map-explorer-fill{transition:none}}
 </style>
+<style>
+.nation-donut-layout{display:grid;grid-template-columns:minmax(180px,1fr) minmax(160px,1fr);gap:1rem;align-items:center;padding:.7rem 0}
+.nation-donut-graphic{width:100%;max-width:340px;margin:auto;overflow:visible}
+.nation-donut-arc{cursor:pointer;transition:opacity .2s,stroke-width .2s;outline:none}
+.nation-donut-arc:hover,.nation-donut-arc:focus-visible{stroke-width:35}
+.nation-donut-legend{display:grid;gap:.65rem}
+.nation-donut-legend button{display:flex;align-items:center;gap:.6rem;justify-content:space-between;text-align:left;border:1px solid #b8d1ca;border-radius:.6rem;padding:.75rem;background:white;cursor:pointer;color:#153b43}
+.nation-donut-legend button[aria-pressed=true]{border-color:#096b63;background:#e9f5f1}
+.nation-donut-dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+.nation-donut-selected{font-size:.92rem;margin-top:.5rem;min-height:2.5em}
+@media(max-width:570px){.nation-donut-layout{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.nation-donut-arc{transition:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -438,6 +451,41 @@ const tooltip=document.createElement('div');tooltip.className='map-explorer-tool
 const highlighted=svg.querySelectorAll('.map-halo circle,.map-halo text');
 highlighted.forEach(el=>{el.style.cursor='pointer';el.addEventListener('pointerenter',e=>{tooltip.textContent='베트남 · 설문 대상 국가';tooltip.hidden=false});el.addEventListener('pointerleave',()=>tooltip.hidden=true)});
 activate('map');
+})();
+</script>
+<script>
+(function(){
+const fig=document.querySelector('.nation-map');
+if(!fig||!window.document||typeof DATA==='undefined'||!Array.isArray(DATA.nations))return;
+const tabs=fig.querySelector('.map-explorer-tabs');
+if(!tabs||document.getElementById('nation-tab-donut'))return;
+const bar=document.getElementById('nation-bar-panel');
+if(!bar)return;
+const panel=document.createElement('div');panel.id='nation-donut-panel';panel.className='map-explorer-panel';panel.setAttribute('role','tabpanel');panel.hidden=true;
+bar.after(panel);
+const tab=document.createElement('button');tab.type='button';tab.id='nation-tab-donut';tab.setAttribute('role','tab');tab.setAttribute('aria-controls',panel.id);tab.setAttribute('aria-selected','false');tab.textContent='원형 Circle';tabs.insertBefore(tab,tabs.children[1]||null);
+const rows=DATA.nations.map(([name,count])=>({name,count:Number(count)||0}));const total=rows.reduce((a,r)=>a+r.count,0);
+const palette=['#08766b','#e3a04e','#315b8b','#aa5262','#7d6ca8'];
+const ns='http://www.w3.org/2000/svg';
+const layout=document.createElement('div');layout.className='nation-donut-layout';panel.append(layout);
+const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 300 300');svg.setAttribute('class','nation-donut-graphic');svg.setAttribute('role','img');svg.setAttribute('aria-label','국적별 설문 응답자 수 원형 차트, 총 '+total+'명');layout.append(svg);
+const bg=document.createElementNS(ns,'circle');bg.setAttribute('cx','150');bg.setAttribute('cy','150');bg.setAttribute('r','103');bg.setAttribute('fill','none');bg.setAttribute('stroke','#e3eeeb');bg.setAttribute('stroke-width','29');svg.append(bg);
+const center=document.createElementNS(ns,'text');center.setAttribute('x','150');center.setAttribute('y','143');center.setAttribute('text-anchor','middle');center.setAttribute('font-size','39');center.setAttribute('font-weight','800');center.setAttribute('fill','#153b43');center.textContent=total;svg.append(center);
+const caption=document.createElementNS(ns,'text');caption.setAttribute('x','150');caption.setAttribute('y','168');caption.setAttribute('text-anchor','middle');caption.setAttribute('font-size','14');caption.setAttribute('fill','#46616b');caption.textContent='전체 응답자 · 명';svg.append(caption);
+const legend=document.createElement('div');legend.className='nation-donut-legend';layout.append(legend);
+const detail=document.createElement('p');detail.className='nation-donut-selected';detail.setAttribute('aria-live','polite');panel.append(detail);
+const circumference=2*Math.PI*103;let offset=0,arcs=[],buttons=[];
+function select(i){const r=rows[i];detail.textContent=r.name+' · '+r.count+'명 · '+(total?r.count/total*100:0).toFixed(1)+'%';arcs.forEach((a,j)=>a.style.opacity=i===j?'1':'.48');buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))}
+rows.forEach((r,i)=>{
+ const length=total?r.count/total*circumference:0;
+ const arc=document.createElementNS(ns,'circle');arc.setAttribute('cx','150');arc.setAttribute('cy','150');arc.setAttribute('r','103');arc.setAttribute('fill','none');arc.setAttribute('stroke',palette[i%palette.length]);arc.setAttribute('stroke-width','29');arc.setAttribute('transform','rotate(-90 150 150)');arc.setAttribute('stroke-dasharray',Math.max(0,length-2)+' '+circumference);arc.setAttribute('stroke-dashoffset',String(-offset));arc.setAttribute('class','nation-donut-arc');arc.setAttribute('tabindex','0');arc.setAttribute('role','button');arc.setAttribute('aria-label',r.name+' '+r.count+'명');arc.addEventListener('click',()=>select(i));arc.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(i)}});svg.append(arc);arcs.push(arc);offset+=length;
+ const btn=document.createElement('button');btn.type='button';const left=document.createElement('span');left.style.display='flex';left.style.alignItems='center';left.style.gap='.5rem';const dot=document.createElement('i');dot.className='nation-donut-dot';dot.style.background=palette[i%palette.length];const label=document.createElement('span');label.textContent=r.name;left.append(dot,label);const number=document.createElement('strong');number.textContent=r.count+'명';btn.append(left,number);btn.onclick=()=>select(i);legend.append(btn);buttons.push(btn);
+});
+const note=document.createElement('p');note.className='map-explorer-note';note.textContent='국적별 공개 집계에 기반합니다. 기타·미응답 그룹을 임의로 세분화하지 않았습니다.';panel.append(note);
+function show(){Array.from(tabs.children).forEach(b=>b.setAttribute('aria-selected',String(b===tab)));for(const el of fig.querySelectorAll('.map-explorer-panel'))el.hidden=el!==panel;const zoom=fig.querySelector('.map-zoom-controls');if(zoom)zoom.hidden=true;
+ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){arcs.forEach(a=>{a.style.opacity='0';a.animate([{opacity:0,strokeDasharray:'0 '+circumference},{opacity:1,strokeDasharray:a.getAttribute('stroke-dasharray')}],{duration:1000,fill:'none',easing:'ease-out'})})}select(0)}
+tab.onclick=show;
+for(const b of Array.from(tabs.children)){if(b===tab)continue;b.addEventListener('click',()=>{panel.hidden=true;tab.setAttribute('aria-selected','false')})}
 })();
 </script>
 </body></html>
