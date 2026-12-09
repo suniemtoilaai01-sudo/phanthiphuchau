@@ -128,6 +128,27 @@ figure{margin:0;min-width:0;border:1px solid #dce5e2;background:#fff;border-radi
 @media(max-width:680px){.globe-explorer{grid-template-columns:1fr}.globe-canvas{height:320px}.globe-chart{max-width:200px}}
 @media(prefers-reduced-motion:reduce){.globe-canvas *{animation:none!important;transition:none!important}}
 </style>
+<style>
+.data-playground{padding:clamp(2rem,5vw,4rem) 0;background:linear-gradient(135deg,#eaf5ef,#f9fbf7);color:#173b43}
+.data-playground .dp-shell{border:1px solid #a9c9bd;border-radius:1.1rem;background:#fff;padding:clamp(1rem,3vw,2rem);box-shadow:0 16px 36px #0e4a4520}
+.dp-head{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap}
+.dp-head h2{margin:.25rem 0}.dp-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin:1rem 0}
+.dp-controls select,.dp-controls button{border:1px solid #9dbeb5;border-radius:.5rem;background:white;color:#173b43;min-height:42px;padding:.5rem .7rem}
+.dp-controls label{display:flex;align-items:center;gap:.5rem}.dp-controls input{accent-color:#08766b;width:min(160px,35vw)}
+.dp-summary{display:flex;gap:1rem;flex-wrap:wrap;align-items:baseline;padding:.75rem 0}
+.dp-big{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:900;font-variant-numeric:tabular-nums;color:#08766b}
+.dp-bars{display:grid;gap:.65rem}
+.dp-item{display:grid;grid-template-columns:minmax(85px,145px) 1fr 65px;align-items:center;gap:.6rem;border:1px solid transparent;border-radius:.5rem;padding:.4rem;cursor:pointer;background:transparent;color:#173b43;text-align:left;width:100%;font:inherit}
+.dp-item:hover,.dp-item:focus-visible,.dp-item[aria-pressed=true]{border-color:#86b9aa;background:#eaf6f1}
+.dp-track{height:20px;border-radius:99px;background:#e5f0ec;overflow:hidden}
+.dp-fill{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#08766b,#5dcbb1);transition:width .75s cubic-bezier(.2,.8,.2,1)}
+.dp-item[data-dim=true]{opacity:.45}
+.dp-item strong{font-variant-numeric:tabular-nums;text-align:right}
+.dp-detail{margin-top:1rem;padding:.9rem;background:#e9f4ef;border-left:4px solid #08766b;border-radius:.4rem;min-height:3.2rem}
+.dp-foot{font-size:.85rem;color:#557079;margin:.8rem 0 0}
+@media(max-width:500px){.dp-item{grid-template-columns:minmax(70px,110px) 1fr 55px;font-size:.83rem;gap:.35rem}}
+@media(prefers-reduced-motion:reduce){.dp-fill{transition:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -661,6 +682,42 @@ for(const b of tabs.children)if(b!==tab)b.addEventListener('click',()=>{panel.hi
 const originalButtons=[...donut.querySelectorAll('.nation-donut-legend button')];originalButtons.forEach(b=>{b.addEventListener('click',()=>{if(b.textContent.includes('한국')){if(!syncing){selected='South Korea';if(globe)globe.polygonCapColor(f=>isKr(nameOf(f))?'#ffe4a0':highlight(f));}}else{selected=null;if(globe)globe.polygonCapColor(highlight);}})});
 krArc.setAttribute('tabindex','0');krArc.setAttribute('role','button');krArc.setAttribute('aria-label','한국 7명 선택');krArc.style.cursor='pointer';krArc.addEventListener('click',()=>selectCountry('South Korea'));krArc.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectCountry('South Korea')}});
 
+})();
+</script>
+<script>
+(function(){
+const parent=document.querySelector('#appeal');if(!parent||document.getElementById('data-playground')||typeof DATA==='undefined')return;
+const section=document.createElement('section');section.className='data-playground';section.id='data-playground';
+const wrap=document.createElement('div');wrap.className='wrap';section.append(wrap);
+const shell=document.createElement('div');shell.className='dp-shell';wrap.append(shell);
+const head=document.createElement('div');head.className='dp-head';shell.append(head);
+const title=document.createElement('h2');title.textContent='숫자를 직접 움직여 보세요';head.append(title);
+const sub=document.createElement('p');sub.textContent='Interactive Data Playground · 선택하고, 비교하고, 발견하기';head.append(sub);
+const controls=document.createElement('div');controls.className='dp-controls';shell.append(controls);
+const select=document.createElement('select');select.setAttribute('aria-label','데이터 주제 선택');
+for(const [value,label] of [['appeals','베트남의 매력'],['images','베트남 이미지'],['cities','관심 도시'],['nations','응답자 국적']]){const opt=document.createElement('option');opt.value=value;opt.textContent=label;select.append(opt)}controls.append(select);
+const filterLabel=document.createElement('label');filterLabel.textContent='최소 응답 수';const range=document.createElement('input');range.type='range';range.min='0';range.max='16';range.value='0';range.step='1';range.setAttribute('aria-label','표시할 최소 응답 수');const rangeValue=document.createElement('strong');rangeValue.textContent='0명';filterLabel.append(range,rangeValue);controls.append(filterLabel);
+const reset=document.createElement('button');reset.type='button';reset.textContent='초기화';controls.append(reset);
+const summary=document.createElement('div');summary.className='dp-summary';shell.append(summary);
+const big=document.createElement('strong');big.className='dp-big';big.textContent='24';summary.append(big);
+const summaryText=document.createElement('span');summary.append(summaryText);
+const bars=document.createElement('div');bars.className='dp-bars';bars.setAttribute('role','group');bars.setAttribute('aria-label','선택 가능한 설문 데이터');shell.append(bars);
+const detail=document.createElement('div');detail.className='dp-detail';detail.setAttribute('aria-live','polite');shell.append(detail);
+const foot=document.createElement('p');foot.className='dp-foot';foot.textContent='자료: 사이트에 포함된 설문 집계. 여러 항목을 선택할 수 있는 질문은 합계가 100%를 넘을 수 있습니다. 슬라이더는 데이터를 변경하지 않고 표시 기준만 조정합니다.';shell.append(foot);
+parent.after(section);
+let active=-1,animation=null;
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+function current(){if(select.value==='nations')return {n:DATA.nations.reduce((a,r)=>a+Number(r[1]||0),0),items:DATA.nations,multiple:false};const d=DATA[select.value];return {n:d.n,items:d.items,multiple:true}}
+function counter(to){if(animation)cancelAnimationFrame(animation);if(reduced.matches){big.textContent=to;return}const from=Number(big.textContent)||0,start=performance.now();function frame(t){const p=Math.min(1,(t-start)/650),e=1-Math.pow(1-p,3);big.textContent=Math.round(from+(to-from)*e);if(p<1)animation=requestAnimationFrame(frame)}animation=requestAnimationFrame(frame)}
+function render(){const d=current(),max=Math.max(1,...d.items.map(x=>x[1]));range.max=String(max);if(Number(range.value)>max)range.value=String(max);rangeValue.textContent=range.value+'명';bars.replaceChildren();const visible=d.items.filter(x=>x[1]>=Number(range.value));summaryText.textContent='총 '+d.n+'명 응답 · '+visible.length+'개 항목 표시';counter(d.n);
+d.items.forEach(([name,count],index)=>{if(count<Number(range.value))return;const button=document.createElement('button');button.type='button';button.className='dp-item';button.setAttribute('aria-pressed',String(active===index));const label=document.createElement('span');label.textContent=name;const track=document.createElement('span');track.className='dp-track';const fill=document.createElement('span');fill.className='dp-fill';track.append(fill);const val=document.createElement('strong');val.textContent=count+'명';button.append(label,track,val);bars.append(button);requestAnimationFrame(()=>{fill.style.width=(count/max*100)+'%'});button.onclick=()=>{active=index;for(const b of bars.children)b.setAttribute('aria-pressed',String(b===button));counter(count);summaryText.textContent='선택한 항목: '+name;detail.textContent=name+' · '+count+'명 / 전체 '+d.n+'명 · '+(d.n?count/d.n*100:0).toFixed(1)+'%'+(d.multiple?' (복수 응답 가능)':'');};});
+if(!visible.length)detail.textContent='설정한 기준을 충족하는 항목이 없습니다. 슬라이더를 낮춰 보세요.';
+else detail.textContent='막대를 선택하면 해당 항목의 응답 수와 비율을 확인할 수 있습니다.';
+}
+select.onchange=()=>{active=-1;range.value='0';render()};
+range.oninput=()=>{active=-1;render()};
+reset.onclick=()=>{select.value='appeals';range.value='0';active=-1;render()};
+render();
 })();
 </script>
 </body></html>
