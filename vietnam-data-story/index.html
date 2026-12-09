@@ -43,6 +43,9 @@ figure{margin:0;min-width:0;border:1px solid #dce5e2;background:#fff;border-radi
 
 .q10-card.q10-letter{padding:clamp(1rem,4vw,2.25rem);background:#fff9e9;border-color:#dfcda2;box-shadow:0 .24rem 0 #ded1b0;position:relative}.q10-letter blockquote{margin:.7rem 0;padding:.35rem 0 .35rem 1rem;border-left:3px solid #9b553c;color:#243b42;font-family:Georgia,"Batang",serif;font-size:clamp(1.12rem,3vw,1.55rem);line-height:1.65}.q10-letter blockquote p{margin:0}.q10-letter .q10-method{margin-top:.48rem}
 @media(prefers-reduced-motion:no-preference){.q10-letter.data-awake blockquote{animation:letter-reveal .55s ease-out both}@keyframes letter-reveal{from{opacity:0;transform:translateY(.35rem)}to{opacity:1;transform:none}}}
+
+.story-voice{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .7rem;margin:.48rem 0 .85rem}.insight[hidden]+.story-voice{display:none}.story-voice button{min-height:44px;border:1px solid #68978d;background:#fff;color:#14524c;border-radius:.45rem;font-size:.88rem;padding:.32rem .65rem}.story-voice button[aria-pressed=true]{background:#0c655b;color:#fff}.story-voice-status{font-size:.82rem;color:#45646b}.spoken-line{position:relative}.spoken-line.speaking{box-shadow:inset 0 0 0 2px #b16a4a}.q10-letter blockquote.speaking{background:#fff2d6}.story-subtitle{border-left-color:#a33236}
+@media(prefers-reduced-motion:no-preference){.spoken-line.subtitle-in{animation:caption-arrive .55s ease-out both}@keyframes caption-arrive{from{opacity:.22;transform:translateY(.4rem)}to{opacity:1;transform:none}}.speaking{animation:voice-emphasis 1.45s ease-in-out infinite alternate}@keyframes voice-emphasis{to{box-shadow:inset 0 0 0 2px #b16a4a,0 0 1rem #b16a4a46}}}
 </style>
 </head>
 <body>
@@ -279,6 +282,68 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
  stageModels.forEach(model=>modelObserver.observe(model));
 }
 
+
+
+const narrationTargets=[
+ ['#love-insight','호감도'],['#appeal-insight','베트남의 매력'],['#visit-insight','방문 경험'],
+ ['#intent-insight','방문 의향'],['#q10 blockquote','응답자의 한마디'],['#answer','결론']
+];
+const speechEngine=window.speechSynthesis;
+const supportedSpeech=Boolean(speechEngine&&typeof SpeechSynthesisUtterance==='function');
+let activeNarration=null;
+const captionObserver='IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches
+ ?new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting){
+   entry.target.classList.add('subtitle-in');
+   captionObserver.unobserve(entry.target);
+  }
+ },{threshold:.25}):null;
+function resetNarration(state,message=''){
+ state.button.setAttribute('aria-pressed','false');
+ state.button.textContent='♪ 들어보기';
+ state.target.classList.remove('speaking');
+ state.status.textContent=message;
+}
+function stopNarration(){
+ if(!activeNarration)return;
+ const prior=activeNarration;activeNarration=null;
+ speechEngine.cancel();resetNarration(prior);
+}
+for(const [selector,label] of narrationTargets){
+ const target=document.querySelector(selector);
+ if(!target)continue;
+ target.classList.add('spoken-line','story-subtitle');
+ captionObserver?.observe(target);
+ const controls=document.createElement('div');controls.className='story-voice';
+ const button=document.createElement('button');button.type='button';button.textContent='♪ 들어보기';
+ button.setAttribute('aria-label',label+' 해설 들어보기');button.setAttribute('aria-pressed','false');
+ const status=document.createElement('span');status.className='story-voice-status';status.setAttribute('role','status');
+ if(!supportedSpeech){button.hidden=true;status.textContent='이 브라우저에서는 위 설명을 글로 읽을 수 있습니다.';}
+ const state={button,status,target};
+ button.onclick=()=>{
+  if(!supportedSpeech)return;
+  if(activeNarration?.button===button){stopNarration();return;}
+  stopNarration();
+  const words=target.textContent.trim();
+  if(!words)return;
+  const speech=new SpeechSynthesisUtterance(words);
+  speech.lang='ko-KR';speech.rate=.92;
+  const voice=speechEngine.getVoices().find(candidate=>candidate.lang.toLowerCase().startsWith('ko'));
+  if(voice)speech.voice=voice;
+  const current={...state,speech};activeNarration=current;
+  button.setAttribute('aria-pressed','true');button.textContent='■ 멈추기';
+  status.textContent='한국어 해설을 재생합니다.';target.classList.add('speaking');
+  function finish(message=''){
+   if(activeNarration!==current)return;
+   activeNarration=null;resetNarration(current,message);
+  }
+  speech.onend=()=>finish();
+  speech.onerror=()=>finish('음성 재생을 사용할 수 없습니다. 위 설명을 글로 읽어 주세요.');
+  try{speechEngine.speak(speech);}catch{finish('음성 재생을 사용할 수 없습니다. 위 설명을 글로 읽어 주세요.');}
+ };
+ controls.append(button,status);target.after(controls);
+}
+addEventListener('pagehide',stopNarration);
 
 const chapters=[...document.querySelectorAll('.chapter')];
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
