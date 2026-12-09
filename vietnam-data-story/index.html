@@ -156,6 +156,21 @@ footer{background:#f1f7f3}
 a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #b76425;outline-offset:3px}
 @media(max-width:680px){.chapter figure{box-shadow:0 4px 14px #173f3912}.chapter h2{font-size:clamp(1.65rem,7vw,2.5rem)}.data-playground .dp-shell{padding:1rem}}
 </style>
+<style>
+/* Fully flat 2D visual system: no perspective, extrusion or faux-3D elements. */
+.scene-model,.eco-platform,.eco-signal,.eco-landmark,.eco-vietnam-hint{display:none!important}
+.eco-scene{perspective:none!important;transform:none!important;min-height:320px;background:radial-gradient(circle at 50% 40%,#235f62,#123d4c 78%);border-radius:1.3rem;isolation:isolate}
+.eco-vietnam-model{position:absolute!important;left:50%!important;top:49%!important;width:min(31%,190px)!important;height:78%!important;transform:translate(-50%,-50%)!important;transform-style:flat!important;filter:none!important;transition:none!important;pointer-events:none!important}
+.eco-vietnam-model svg{filter:none!important;overflow:visible}
+.eco-vietnam-model .vn-hero-shape{fill:#4dc4a6!important;stroke:#e5ffed!important;stroke-width:2.4!important;filter:none!important}
+.eco-vietnam-model .vn-hero-shape:hover{filter:none!important}
+.eco-nodes{position:relative;z-index:5}
+.eco-node{transform:none!important;filter:none!important;box-shadow:0 3px 0 #0a4248!important;transition:background .2s ease,color .2s ease!important}
+.eco-node:hover,.eco-node:focus-visible{transform:none!important;box-shadow:0 3px 0 #0a4248!important}
+.chapter .scene-model,.ending .scene-model{display:none!important}
+.nation-map .map-visual,.nation-map .map-explorer-viewport{transform-style:flat!important;perspective:none!important}
+@media(max-width:680px){.eco-scene{min-height:290px}.eco-vietnam-model{width:min(35%,145px)!important}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -627,5 +642,9 @@ range.oninput=()=>{active=-1;render()};
 reset.onclick=()=>{select.value='appeals';range.value='0';active=-1;render()};
 render();
 })();
+</script>
+<script>
+/* Remove obsolete hero pointer tilt while retaining the geographic silhouette and chapter links. */
+(function(){const model=document.querySelector('.eco-vietnam-model');if(!model)return;model.removeAttribute('tabindex');model.removeAttribute('role');model.removeAttribute('aria-label');model.setAttribute('aria-hidden','true');model.style.removeProperty('--vn-y');model.style.removeProperty('--vn-x')})();
 </script>
 </body></html>
