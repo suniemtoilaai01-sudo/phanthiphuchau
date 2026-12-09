@@ -13,7 +13,9 @@ figure{margin:0;min-width:0;border:1px solid #dce5e2;background:#fff;border-radi
 
 .appeal-lens,.nation-map{margin-bottom:1rem}.lens-options,.map-options{display:flex;flex-wrap:wrap;gap:.42rem;margin:.7rem 0}.lens-options button,.map-options button{min-height:44px;padding:.38rem .65rem;font-size:.84rem;background:#e5f0eb;color:#153b43;border:1px solid #9ab8af}.lens-options button[aria-pressed=true],.map-options button[aria-pressed=true]{background:#08665c;color:#fff}.lens-list{display:grid;gap:.25rem}.lens-row{border-radius:.35rem;min-height:44px;padding:.15rem .28rem;display:grid;grid-template-columns:minmax(0,1fr) 4.7rem;gap:.13rem .3rem;font-size:.86rem;text-align:left;color:#263e4b;background:transparent;border:1px solid transparent;align-items:center}.lens-row[aria-pressed=true]{background:#e9f4ef;border-color:#8db6ac}.lens-row strong{text-align:right;white-space:nowrap}.lens-track{height:.65rem;background:#e2e9e7;grid-column:1/-1;position:relative;border-radius:1rem;margin:.2rem .45rem}.lens-track i{position:absolute;top:50%;transform:translate(-50%,-50%);width:.7rem;height:.7rem;border-radius:50%;background:#64858c}.lens-row[aria-pressed=true] .lens-track i{background:#08746a;outline:2px solid #a32d32;outline-offset:.1rem}.lens-axis{display:flex;justify-content:space-between;margin:0 .7rem;color:#48646b;font-size:.75rem}.map-visual{display:block;width:100%;height:auto;background:#dceeea;border-radius:.65rem}.map-visual .land{fill:#f2f4e7;stroke:#9aafa9;stroke-width:.8}.map-visual .vn-land{fill:#c84b43;stroke:#793229;stroke-width:1}.map-visual .kr-land{fill:#40816f;stroke:#254c45;stroke-width:1}.map-visual .mark{font-size:20px;font-weight:850;paint-order:stroke;stroke:#f8f6ed;stroke-width:4px;fill:#18333b}.map-visual .ring{fill:none;stroke:#a32d32;stroke-width:3}.map-visual .map-line{fill:none;stroke:#365960;stroke-width:1.7}.map-visual .map-halo{filter:drop-shadow(0 1px 1px #fff)}.map-notes{margin-top:.5rem;color:#46616b}
 
-.journey-start{display:inline-block;margin-top:1.1rem;padding:.52rem .8rem;background:#ffdf96;color:#25352d;font-weight:800;border-radius:.45rem;text-decoration:none}.rail nav{flex-wrap:wrap;padding-block:.35rem}</style>
+.journey-start{display:inline-block;margin-top:1.1rem;padding:.52rem .8rem;background:#ffdf96;color:#25352d;font-weight:800;border-radius:.45rem;text-decoration:none}.rail nav{flex-wrap:wrap;padding-block:.35rem}
+.context-card{margin-top:1.7rem;background:#eef5ef;border:1px solid #bdd2c8}.context-card h3{font-size:clamp(1.25rem,4vw,1.8rem)}.context-card .chart-svg{max-height:18rem}.context-card .chart-svg text{font-size:17px;fill:#35515d}.context-card .ctx-guide{stroke:#9f5046;stroke-dasharray:4 4}.context-card .ctx-ring{fill:none;stroke:#a33236;stroke-width:2}.context-card .ctx-line{fill:none;stroke:#086a60;stroke-linejoin:round;stroke-linecap:round;stroke-width:4}.context-card .ctx-run{animation:ctx-draw .95s ease-out both}@keyframes ctx-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}.ctx-controls{display:flex;flex-wrap:wrap;gap:.4rem;margin:.55rem 0}.ctx-controls button{font-size:.86rem;min-height:44px;padding:.3rem .58rem;background:#fff;color:#174c4c;border:1px solid #96b7ac}.ctx-controls button[aria-pressed=true]{background:#086a60;color:white}.ctx-callout{border-left:.22rem solid #a33236;padding:.45rem .7rem;background:#fff}.ctx-source{margin-top:.65rem;color:#405d62}.ctx-unit{font-weight:750}.rail a{padding:.2rem 0}@media(max-width:400px){.rail nav{justify-content:flex-start;column-gap:.7rem}.rail a{font-size:.76rem}}@media(prefers-reduced-motion:reduce){.context-card .ctx-run{animation:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -46,7 +48,15 @@ figure{margin:0;min-width:0;border:1px solid #dce5e2;background:#fff;border-radi
 <figure aria-labelledby="nat-title"><figcaption><h3 id="nat-title">국적별 베트남 방문 경험</h3><p>세로: 국적 집단 · 가로: 방문 경험자 비율(%)</p></figcaption><div id="nations"></div></figure></div>
 <figure class="supp" aria-labelledby="stmt-title"><figcaption><h3 id="stmt-title">여섯 진술에 대한 동의 분포</h3><p>가로: 응답 비율(%) · 왼쪽 비동의 1~2점, 오른쪽 동의 4~5점 · 중립 3점은 별도 표기</p></figcaption><div id="statements"></div></figure>
 <p class="insight" id="visit-insight"></p><p class="bridge">호감도가 방문 계획과 함께 움직이는지도 살펴봅니다.</p></div></section>
-<section class="chapter" id="intent"><div class="wrap"><header><span class="eyebrow">04 · 향후 방문 의향</span><h2>호감이 높으면 방문 의향도 높을까?</h2></header><figure aria-labelledby="heat-title"><figcaption><h3 id="heat-title">호감도 × 향후 1년 내 방문 의향</h3><p>행: 호감도(점) · 열: 방문 의향(점) · 각 칸: 인원(명)</p></figcaption><div class="scroll-box" id="heat"></div></figure><p class="insight" id="intent-insight"></p><p class="bridge">이제 네 질문의 결과를 모아 처음의 질문에 답해 봅니다.</p></div></section>
+<section class="chapter" id="intent"><div class="wrap"><header><span class="eyebrow">04 · 향후 방문 의향</span><h2>호감이 높으면 방문 의향도 높을까?</h2></header><figure aria-labelledby="heat-title"><figcaption><h3 id="heat-title">호감도 × 향후 1년 내 방문 의향</h3><p>행: 호감도(점) · 열: 방문 의향(점) · 각 칸: 인원(명)</p></figcaption><div class="scroll-box" id="heat"></div></figure><p class="insight" id="intent-insight"></p>
+<figure class="context-card" id="travel-context" aria-labelledby="ctx-title">
+ <figcaption><span class="eyebrow">외부 통계 · 방문 의향의 배경</span><h3 id="ctx-title">설문 밖의 베트남에는 얼마나 많은 방문이 있었을까?</h3><p>위 설문은 응답자의 향후 방문 의향을, 아래 공식 통계는 전국의 실제 외국인 입국 건수를 보여 줍니다. 두 수치는 모집단과 단위가 달라 서로의 전환율로 해석할 수 없습니다.</p></figcaption>
+ <p class="ctx-unit">베트남 외국인 입국 추이 · 단위: 천 회</p>
+ <div class="ctx-controls" id="ctx-controls" role="group" aria-label="주요 연도 살펴보기"></div>
+ <div id="ctx-chart"></div><p class="ctx-callout" id="ctx-callout" aria-live="polite"></p>
+ <div id="ctx-table"></div>
+ <p class="ctx-source"><small>출처: 베트남 통계청. <a href="https://www.nso.gov.vn/wp-content/uploads/2026/01/NG-TONG-CUC-2024_OKIN_Final.pdf#page=754">2024 통계연감 표 295</a> 및 <a href="https://www.nso.gov.vn/wp-content/uploads/2026/07/NG-TOAN-QUOC-2025.pdf#page=34">2025 통계연감</a> (2026년 공개본). 2024년 수치는 해당 표의 잠정치입니다.</small></p>
+</figure><p class="bridge">이제 네 질문의 결과를 모아 처음의 질문에 답해 봅니다.</p></div></section>
 <section class="ending"><div class="wrap"><span class="eyebrow">결론</span><h2>그래서, 왜 베트남일까?</h2><p id="answer"></p><ol id="findings"></ol><p class="limits" id="limits"></p><p>차트의 집계 기준과 참고 자료는 아래에 정리했습니다.</p></div></section>
 </main>
 <footer><div class="wrap"><h2>데이터와 참고 자료</h2><div class="meta" id="overview-end"></div><p><small>문항별 유효 응답을 분모로 사용했습니다. 동일한 원본 기록은 한 번만 집계했습니다. 연령대·국적에서 5명 미만인 집단은 기타로 합쳤으며, 합친 집단도 5명 미만이면 비율을 표시하지 않습니다. 응답자별 원본 기록과 자유서술은 공개 자료에 포함하지 않았습니다.</small></p>
@@ -166,6 +176,39 @@ mapOptions.forEach(([label],index)=>{
  const button=document.createElement('button');button.type='button';button.textContent=label;button.onclick=()=>selectMap(index);id('map-options').append(button);
 });
 selectMap(0);
+
+
+const contextData=[[2020,3837.3],[2021,157.3],[2022,3661.2],[2023,12602.4],[2024,17583.9],[2025,21168.3]];
+const cx=i=>70+i*82,cy=v=>177-v/25000*150;
+const points=contextData.map(([,v],i)=>cx(i)+','+cy(v)).join(' ');
+const contextFormat=v=>v.toLocaleString('ko-KR',{minimumFractionDigits:1,maximumFractionDigits:1});
+const contextLow=contextData.reduce((j,row,i)=>row[1]<contextData[j][1]?i:j,0);
+const cLast=contextData.length-1;
+let contextAnimated=false;
+function revealContext(){
+ contextAnimated=true;
+ id('ctx-chart').querySelector('.ctx-line')?.classList.add('ctx-run');
+}
+function showContext(i){
+ const [year,value]=contextData[i];
+ const change=i?(value/contextData[i-1][1]-1)*100:null;
+ const previous=change===null?'':change===0?' · 전년과 같았습니다.':' · 전년보다 '+Math.abs(change).toFixed(1)+'% '+(change>0?'늘었습니다.':'줄었습니다.');
+ id('ctx-callout').textContent=year+'년 '+contextFormat(value)+'천 회'+previous;
+ [...id('ctx-controls').children].forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.yearIndex)===i)));
+ id('ctx-chart').innerHTML='<svg class="chart-svg" viewBox="0 0 520 214" role="img" aria-label="'+year+'년 '+contextFormat(value)+'천 회. 전체 값은 아래 표에서 확인할 수 있습니다.">'+[0,5000,10000,15000,20000,25000].map(y=>'<path class="axis" d="M70 '+cy(y)+'H498"/><text x="62" y="'+(cy(y)+5)+'" text-anchor="end">'+fmt(y)+'</text>').join('')+'<path class="ctx-guide" d="M'+cx(i)+' 23V177"/><polyline class="ctx-line'+(contextAnimated?' ctx-run':'')+'" pathLength="1" stroke-dasharray="1" points="'+points+'"/>'+contextData.map(([y,v],j)=>'<circle cx="'+cx(j)+'" cy="'+cy(v)+'" r="4" fill="#086a60"/><text x="'+cx(j)+'" y="203" text-anchor="middle">'+y+'</text>').join('')+'<circle class="ctx-ring" cx="'+cx(i)+'" cy="'+cy(value)+'" r="10"/></svg>';
+}
+for(const [label,index] of [['시작점',0],['가장 낮은 해',contextLow],['마지막 해',cLast]]){
+ const button=document.createElement('button');button.type='button';button.dataset.yearIndex=index;
+ button.textContent=contextData[index][0]+' · '+label;button.onclick=()=>showContext(index);id('ctx-controls').append(button);
+}
+id('ctx-table').innerHTML=table(['연도','입국 건수(천 회)'],contextData.map(([year,value])=>[year,contextFormat(value)]));
+showContext(cLast);
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const chartObserver=new IntersectionObserver(entries=>{
+  if(entries.some(e=>e.isIntersecting)){revealContext();chartObserver.disconnect();}
+ },{threshold:.4});
+ chartObserver.observe(id('ctx-chart'));
+}
 
 const chapters=[...document.querySelectorAll('.chapter')];
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
