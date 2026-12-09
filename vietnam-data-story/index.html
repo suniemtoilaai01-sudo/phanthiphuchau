@@ -196,8 +196,15 @@ figure{margin:0;min-width:0;border:1px solid #dce5e2;background:#fff;border-radi
  <p class="ctx-source"><small>출처: 베트남 통계청. <a href="https://www.nso.gov.vn/wp-content/uploads/2026/01/NG-TONG-CUC-2024_OKIN_Final.pdf#page=754">2024 통계연감 표 295</a> 및 <a href="https://www.nso.gov.vn/wp-content/uploads/2026/07/NG-TOAN-QUOC-2025.pdf#page=34">2025 통계연감</a> (2026년 공개본). 2024년 수치는 해당 표의 잠정치입니다.</small></p>
 </figure><p class="bridge">이제 네 질문의 결과를 모아 처음의 질문에 답해 봅니다.</p></div></section>
 <section class="ending" id="conclusion"><div class="wrap"><div class="summary-gate"><div><span class="eyebrow">결론</span><h2>그래서, 왜 베트남일까?</h2></div><div class="scene-model" aria-hidden="true"><div class="terrain"><i class="plinth"></i><i class="loop"></i><i class="block" style="--x:17%;--y:20%;--z:0.83rem;--depth:0.3071rem"></i><i class="block" style="--x:66%;--y:20%;--z:0.83rem;--depth:0.3071rem"></i><i class="block gold" style="--x:39%;--y:42%;--z:1.95rem;--depth:0.7215rem"></i><i class="block" style="--x:15%;--y:63%;--z:0.73rem;--depth:0.3rem"></i><i class="block" style="--x:69%;--y:63%;--z:0.73rem;--depth:0.3rem"></i></div><span class="badge">네 가지 발견이 만나는 곳</span></div></div><p id="answer"></p><ol id="findings"></ol><p class="limits" id="limits"></p><p>차트의 집계 기준과 참고 자료는 아래에 정리했습니다.</p></div></section>
+<section class="wrap" id="submission-check" aria-labelledby="submission-check-title" style="padding:2rem 0 3rem">
+<h2 id="submission-check-title">데이터 해석과 제출 전 확인</h2>
+<p>이 페이지는 자발적으로 응답한 24명의 공개용 집계를 사용한 탐색적 시각화입니다. 편의표본이므로 결과를 모든 외국인에게 일반화할 수 없습니다. 일부 질문은 복수 선택이 가능하여 비율의 합이 100%를 넘을 수 있습니다.</p>
+<p>외부 통계의 단위는 베트남을 방문한 외국인 입국 <strong>횟수(천 회)</strong>이며, 설문의 방문 의향과 모집단·측정 기준이 다릅니다. 두 수치를 직접 비교하여 방문 전환율이나 인과관계를 계산하지 않습니다.</p>
+<p><strong>원본 대조 상태:</strong> 이 웹페이지의 집계와 설문 원본 CSV, 외부 통계 원표를 일대일로 대조하는 작업은 아직 완료되지 않았습니다. 제출 전에 반드시 확인해야 합니다.</p>
+<p><strong>개인정보:</strong> 이름, 이메일, 전화번호, 응답자 식별자는 공개하지 않습니다. 자유응답 인용문은 실제 원문과 번역 및 비식별 처리 여부를 제출 전에 확인해야 합니다.</p>
+</section>
 </main>
-<footer id="sources"><div class="wrap"><h2>데이터와 참고 자료</h2><div class="meta" id="overview-end"></div><p><small>문항별 유효 응답을 분모로 사용했습니다. 동일한 원본 기록은 한 번만 집계했습니다. 연령대·국적에서 5명 미만인 집단은 기타로 합쳤으며, 합친 집단도 5명 미만이면 비율을 표시하지 않습니다. 응답자별 원본 기록과 자유서술은 공개 자료에 포함하지 않았습니다.</small></p>
+<footer id="sources"><div class="wrap"><h2>데이터와 참고 자료</h2><div class="meta" id="overview-end"></div><p><small>문항별 유효 응답을 분모로 사용했습니다. 동일한 원본 기록은 한 번만 집계했습니다. 연령대·국적은 공개용으로 범주를 통합했습니다. 원본과 대조하여 집계의 정확성을 확인해야 합니다. 응답자별 원본 기록과 자유서술은 공개 자료에 포함하지 않았습니다.</small></p>
 <details open><summary>시각화 레퍼런스와 적용 요소</summary><ul>
 <li><a href="https://yougov.com/en-gb/trackers/fame-and-popularity-vietnam">YouGov</a> · 연령대별 호감도 전환</li>
 <li><a href="https://www.pewresearch.org/race-and-ethnicity/2023/07/19/vietnamese-americans-views-of-vietnam-and-other-places/">Pew · 베트남 인식</a> · 전체 요약 후 집단 비교</li>
@@ -218,7 +225,7 @@ const summary=bins=>{const n=sum(bins.map(r=>r[1]));return {n,mean:n?sum(bins.ma
 const binsAt=(rows,k)=>scores.map(s=>[s,sum(rows.filter(r=>r[k]===s).map(r=>r.at(-1)))]);
 const love=binsAt(DATA.pairs,0), intent=binsAt(DATA.pairs,1), avg=summary(love), total=sum(DATA.pairs.map(r=>r[2]));
 const means=mean=>mean===null?'—':mean.toFixed(2)+'점';
-const meta='<p><strong>응답</strong> '+total+'명</p><p><strong>기간</strong> '+DATA.period.join(' ~ ')+' (한국 시간)</p><p><strong>대상</strong> 설문 링크에 자발적으로 응답한 외국인</p>';
+const meta='<p><strong>응답</strong> '+total+'명 (사이트 내 집계)</p><p><strong>기간</strong> '+DATA.period.join(' ~ ')+' (한국 시간 · 원본 응답 기록과 대조 필요)</p><p><strong>대상</strong> 설문 링크에 자발적으로 응답한 외국인 · 비확률 편의표본</p>';
 id('overview').innerHTML=meta;id('overview-end').innerHTML=meta;
 const table=(titles,rows)=>'<details><summary>데이터 표 보기</summary><div class="scroll-box" tabindex="0" role="region" aria-label="데이터 표"><table><thead><tr>'+titles.map(t=>'<th scope="col">'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr><th scope="row">'+r[0]+'</th>'+r.slice(1).map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></details>';
 const ranking=items=>[...items].sort((a,b)=>b[1]-a[1]);
@@ -505,7 +512,7 @@ DATA.nations.forEach(([name,count])=>{
 });
 const tbl=document.createElement('table');tbl.className='map-explorer-table';const head=document.createElement('thead');head.innerHTML='<tr><th scope="col">국적 집단</th><th scope="col">응답자 수</th><th scope="col">비율</th></tr>';tbl.append(head);const body=document.createElement('tbody');
 DATA.nations.forEach(([name,count])=>{const n=Number(count)||0,tr=document.createElement('tr');[name,n>=5?fmt(n)+'명':'비공개',n>=5&&total?(n/total*100).toFixed(1)+'%':'—'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});body.append(tr)});tbl.append(body);table.append(tbl);
-const note=document.createElement('p');note.className='map-explorer-note';note.textContent='출처: 이 웹사이트의 설문 집계. 5명 미만인 집단은 기존 공개 기준을 유지합니다. 연도별 자료가 아니므로 시간 재생 기능은 제공하지 않습니다.';table.append(note);
+const note=document.createElement('p');note.className='map-explorer-note';note.textContent='출처: 이 웹사이트의 공개용 설문 집계. 국적별 세부 원본은 확인되지 않았으며, 기타·미응답 그룹은 국가별로 분해하지 않습니다. 연도별 자료가 아니므로 시간 재생 기능은 제공하지 않습니다.';table.append(note);
 function activate(which){labels.forEach(([key])=>{panels[key].hidden=key!==which;document.getElementById('nation-tab-'+key)?.setAttribute('aria-selected',String(key===which))});controls.hidden=which!=='map'}
 labels.forEach(([key,label])=>{const btn=document.createElement('button');btn.type='button';btn.id='nation-tab-'+key;btn.setAttribute('role','tab');btn.setAttribute('aria-controls',panels[key].id);btn.textContent=label;btn.onclick=()=>activate(key);tabs.append(btn)});
 let scale=1,dx=0,dy=0;function paint(){svg.style.transform='translate('+dx+'px,'+dy+'px) scale('+scale+')'}
@@ -642,7 +649,7 @@ const info=document.createElement('div');info.className='globe-info';info.setAtt
 const actions=document.createElement('div');actions.className='globe-actions';side.append(actions);
 const krBtn=document.createElement('button'),vnBtn=document.createElement('button'),resetBtn=document.createElement('button');
 krBtn.textContent='한국 선택';vnBtn.textContent='베트남 선택';resetBtn.textContent='전체 보기';actions.append(krBtn,vnBtn,resetBtn);
-const note=document.createElement('p');note.className='map-explorer-note';note.textContent='국가 경계: GeoJSON 공개 지도 자료. 설문 응답자는 기존 공개 집계만 표시하며, 기타·미응답 17명은 임의의 국가에 배정하지 않습니다.';side.append(note);
+const note=document.createElement('p');note.className='map-explorer-note';note.textContent='국가 경계: johan/world.geo.json (GitHub). 3D 지구본은 위치 탐색용이며, 색상은 국가별 응답자 수를 나타내지 않습니다. 기타·미응답 17명은 국가별로 배정하지 않습니다.';side.append(note);
 let globe=null,features=[],loaded=false,loading=null,selected=null,syncing=false;
 function isKr(n){return /^(South Korea|Republic of Korea|Korea, Republic of|대한민국)$/i.test(n)}
 function isVn(n){return /^(Vietnam|Viet Nam|베트남)$/i.test(n)}
@@ -703,7 +710,7 @@ const big=document.createElement('strong');big.className='dp-big';big.textConten
 const summaryText=document.createElement('span');summary.append(summaryText);
 const bars=document.createElement('div');bars.className='dp-bars';bars.setAttribute('role','group');bars.setAttribute('aria-label','선택 가능한 설문 데이터');shell.append(bars);
 const detail=document.createElement('div');detail.className='dp-detail';detail.setAttribute('aria-live','polite');shell.append(detail);
-const foot=document.createElement('p');foot.className='dp-foot';foot.textContent='자료: 사이트에 포함된 설문 집계. 여러 항목을 선택할 수 있는 질문은 합계가 100%를 넘을 수 있습니다. 슬라이더는 데이터를 변경하지 않고 표시 기준만 조정합니다.';shell.append(foot);
+const foot=document.createElement('p');foot.className='dp-foot';foot.textContent='자료: 사이트에 포함된 설문 집계. 여러 항목을 선택할 수 있는 질문은 합계가 100%를 넘을 수 있습니다. 슬라이더는 데이터를 변경하지 않고 표시 기준만 조정합니다. 이 시각화는 인과관계를 입증하지 않습니다.';shell.append(foot);
 parent.after(section);
 let active=-1,animation=null;
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
