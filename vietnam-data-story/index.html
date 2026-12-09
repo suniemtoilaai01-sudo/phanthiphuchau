@@ -81,6 +81,19 @@ figure{margin:0;min-width:0;border:1px solid #dce5e2;background:#fff;border-radi
 @media(max-width:570px){.nation-donut-layout{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.nation-donut-arc{transition:none}}
 </style>
+<style>
+.nation-map .map-explorer-viewport{perspective:1000px;transform-style:preserve-3d;transition:transform .3s ease,box-shadow .3s ease;will-change:transform}
+.nation-map .map-explorer-viewport.is-3d{box-shadow:0 19px 38px rgba(9,62,69,.19)}
+.nation-map .vn-land,.nation-map .kr-land{transition:filter .32s ease,stroke-width .32s ease,opacity .32s ease;cursor:pointer;transform-box:fill-box;transform-origin:center}
+.nation-map .vn-land.is-country-active,.nation-map .kr-land.is-country-active{filter:drop-shadow(0 0 7px #f6c65e) drop-shadow(0 0 13px #fff);stroke:#fff5c5;stroke-width:2.5}
+.nation-map .map-halo .ring.is-country-active{stroke:#f7d077;stroke-width:4;filter:drop-shadow(0 0 6px #e2b15c)}
+.nation-map .country-3d-controls{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.6rem 0}
+.nation-map .country-3d-controls button{border:1px solid #a2c3b8;border-radius:.5rem;background:#fff;color:#123b44;min-height:42px;padding:.5rem .8rem;cursor:pointer}
+.nation-map .country-3d-controls button[aria-pressed=true],.nation-map .country-3d-controls button[data-active=true]{background:#0b625d;color:#fff}
+.nation-map .country-3d-status{border-left:4px solid #0b786c;padding:.55rem .85rem;background:#edf6f1;margin:.6rem 0;min-height:3.1rem}
+.nation-map .map-visual .vn-land:focus-visible,.nation-map .map-visual .kr-land:focus-visible{outline:none;stroke:#f9c85d;stroke-width:4}
+@media(prefers-reduced-motion:reduce){.nation-map .map-explorer-viewport,.nation-map .vn-land,.nation-map .kr-land{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -486,6 +499,46 @@ function show(){Array.from(tabs.children).forEach(b=>b.setAttribute('aria-select
  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){arcs.forEach(a=>{a.style.opacity='0';a.animate([{opacity:0,strokeDasharray:'0 '+circumference},{opacity:1,strokeDasharray:a.getAttribute('stroke-dasharray')}],{duration:1000,fill:'none',easing:'ease-out'})})}select(0)}
 tab.onclick=show;
 for(const b of Array.from(tabs.children)){if(b===tab)continue;b.addEventListener('click',()=>{panel.hidden=true;tab.setAttribute('aria-selected','false')})}
+})();
+</script>
+<script>
+(function(){
+const fig=document.querySelector('.nation-map'),viewport=fig?.querySelector('.map-explorer-viewport'),svg=fig?.querySelector('.map-visual');
+if(!fig||!viewport||!svg||fig.querySelector('.country-3d-controls'))return;
+const vn=svg.querySelector('.vn-land'),kr=svg.querySelector('.kr-land');
+if(!vn||!kr)return;
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+let enabled=!reduce.matches,active='vn';
+const controls=document.createElement('div');controls.className='country-3d-controls';
+const toggle=document.createElement('button');toggle.type='button';toggle.textContent='3D 효과';toggle.setAttribute('aria-pressed',String(enabled));
+const vnButton=document.createElement('button');vnButton.type='button';vnButton.textContent='베트남 · 설문 주제';
+const krButton=document.createElement('button');krButton.type='button';krButton.textContent='한국 · 응답자 7명';
+controls.append(toggle,vnButton,krButton);
+const zoom=fig.querySelector('.map-zoom-controls');zoom.after(controls);
+const status=document.createElement('p');status.className='country-3d-status';status.setAttribute('aria-live','polite');controls.after(status);
+function tilt(x,y){viewport.style.transform=enabled?'rotateX('+x+'deg) rotateY('+y+'deg)':'none';viewport.classList.toggle('is-3d',enabled)}
+function select(country){
+ active=country;
+ vn.classList.toggle('is-country-active',country==='vn');kr.classList.toggle('is-country-active',country==='kr');
+ svg.querySelector('.map-halo .ring')?.classList.toggle('is-country-active',country==='vn');
+ vnButton.dataset.active=String(country==='vn');krButton.dataset.active=String(country==='kr');
+ status.textContent=country==='vn'?'베트남 · 설문에서 평가하는 국가입니다. 국적별 응답자 수와 구분됩니다.':'한국 · 공개된 국적 집계 7명 / 총 24명 (29.2%).';
+ if(!reduce.matches){const el=country==='vn'?vn:kr;el.animate([{filter:'brightness(1.8) drop-shadow(0 0 15px #ffd78a)'},{filter:'brightness(1) drop-shadow(0 0 7px #f6c65e)'}],{duration:700,easing:'ease-out'})}
+}
+for(const [el,country] of [[vn,'vn'],[kr,'kr']]){
+ el.setAttribute('tabindex','0');el.setAttribute('role','button');el.setAttribute('aria-label',country==='vn'?'베트남, 설문 주제':'한국, 응답자 7명');
+ el.addEventListener('click',()=>select(country));
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(country)}});
+}
+vnButton.onclick=()=>select('vn');krButton.onclick=()=>select('kr');
+toggle.onclick=()=>{enabled=!enabled;toggle.setAttribute('aria-pressed',String(enabled));tilt(0,0)};
+viewport.addEventListener('pointermove',e=>{if(!enabled||reduce.matches||e.pointerType==='touch'||e.buttons)return;const b=viewport.getBoundingClientRect();const x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;tilt(-y*9,x*11)});
+viewport.addEventListener('pointerleave',()=>tilt(0,0));
+viewport.addEventListener('focusout',()=>tilt(0,0));
+reduce.addEventListener?.('change',e=>{if(e.matches){enabled=false;toggle.setAttribute('aria-pressed','false');tilt(0,0)}});
+const donut=fig.querySelector('#nation-donut-panel');
+if(donut){const observer=new MutationObserver(()=>{if(!donut.hidden){const legend=[...donut.querySelectorAll('.nation-donut-legend button')];legend.forEach(b=>{if(b.dataset.countryLink)return;b.dataset.countryLink='1';b.addEventListener('click',()=>{if(b.textContent.includes('한국'))select('kr')})})}});observer.observe(donut,{attributes:true,attributeFilter:['hidden']});}
+select('vn');tilt(0,0);
 })();
 </script>
 </body></html>
