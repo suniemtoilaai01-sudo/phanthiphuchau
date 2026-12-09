@@ -47,6 +47,27 @@ figure{margin:0;min-width:0;border:1px solid #dce5e2;background:#fff;border-radi
 .story-voice{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .7rem;margin:.48rem 0 .85rem}.insight[hidden]+.story-voice{display:none}.story-voice button{min-height:44px;border:1px solid #68978d;background:#fff;color:#14524c;border-radius:.45rem;font-size:.88rem;padding:.32rem .65rem}.story-voice button[aria-pressed=true]{background:#0c655b;color:#fff}.story-voice-status{font-size:.82rem;color:#45646b}.spoken-line{position:relative}.spoken-line.speaking{box-shadow:inset 0 0 0 2px #b16a4a}.q10-letter blockquote.speaking{background:#fff2d6}.story-subtitle{border-left-color:#a33236}
 @media(prefers-reduced-motion:no-preference){.spoken-line.subtitle-in{animation:caption-arrive .55s ease-out both}@keyframes caption-arrive{from{opacity:.22;transform:translateY(.4rem)}to{opacity:1;transform:none}}.speaking{animation:voice-emphasis 1.45s ease-in-out infinite alternate}@keyframes voice-emphasis{to{box-shadow:inset 0 0 0 2px #b16a4a,0 0 1rem #b16a4a46}}}
 </style>
+<style>
+/* Interactive map explorer: preserves original source SVG and survey disclosure rules */
+.map-explorer-tabs{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0 .7rem}
+.map-explorer-tabs button,.map-zoom-controls button{border:1px solid #9bb7b1;background:#fff;color:#173c45;border-radius:.4rem;padding:.55rem .85rem;cursor:pointer;min-height:42px;font-weight:700}
+.map-explorer-tabs button[aria-selected="true"]{background:#0b625d;color:white}
+.map-explorer-panel[hidden]{display:none!important}
+.map-explorer-viewport{position:relative;overflow:hidden;border-radius:.65rem;background:#e1efed;touch-action:pan-y}
+.map-explorer-viewport .map-visual{display:block;width:100%;height:auto;transform-origin:50% 50%;transition:transform .25s ease;cursor:grab}
+.map-explorer-viewport .map-visual:active{cursor:grabbing}
+.map-zoom-controls{display:flex;align-items:center;gap:.5rem;margin:.6rem 0}
+.map-zoom-controls button{min-width:43px}
+.map-explorer-tooltip{position:absolute;z-index:1;pointer-events:none;max-width:230px;padding:.45rem .65rem;border-radius:.4rem;background:#123b44;color:white;font-size:.85rem;box-shadow:0 5px 15px #1234}
+.map-explorer-bars{display:grid;gap:.75rem;padding:.65rem 0}
+.map-explorer-bar{display:grid;grid-template-columns:minmax(90px,140px) 1fr auto;gap:.65rem;align-items:center;font-size:.9rem}
+.map-explorer-track{height:15px;border-radius:99px;background:#e1ece8;overflow:hidden}
+.map-explorer-fill{height:100%;border-radius:99px;background:#138176;transition:width .75s ease}
+.map-explorer-table{width:100%;border-collapse:collapse}
+.map-explorer-table th,.map-explorer-table td{padding:.65rem;border-bottom:1px solid #cbdad6;text-align:left}
+.map-explorer-note{font-size:.85rem;color:#4a6269}
+@media(prefers-reduced-motion:reduce){.map-explorer-viewport .map-visual,.map-explorer-fill{transition:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -376,5 +397,47 @@ if(oldMode.searchParams.get('mode')==='slides'){
  oldMode.searchParams.delete('mode');
  history.replaceState(null,'',oldMode);
 }
+</script>
+<script>
+(function(){
+const fig=document.querySelector('.nation-map'),svg=fig?.querySelector('.map-visual');
+if(!fig||!svg||!Array.isArray(DATA?.nations))return;
+const tabs=document.createElement('div');tabs.className='map-explorer-tabs';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','국적 데이터 보기');
+const panels={};const labels=[['map','지도 Map'],['bar','막대 Bar'],['table','표 Table']];
+const original=svg.parentNode;const viewport=document.createElement('div');viewport.className='map-explorer-viewport';original.insertBefore(viewport,svg);viewport.append(svg);
+viewport.id='nation-map-panel';viewport.classList.add('map-explorer-panel');viewport.setAttribute('role','tabpanel');panels.map=viewport;
+const controls=document.createElement('div');controls.className='map-zoom-controls';controls.innerHTML='<button type="button" aria-label="확대">+</button><button type="button" aria-label="축소">−</button><button type="button">초기화</button>';
+viewport.after(controls);
+const bar=document.createElement('div');bar.className='map-explorer-panel map-explorer-bars';bar.id='nation-bar-panel';bar.setAttribute('role','tabpanel');controls.after(bar);panels.bar=bar;
+const table=document.createElement('div');table.className='map-explorer-panel';table.id='nation-table-panel';table.setAttribute('role','tabpanel');bar.after(table);panels.table=table;
+fig.querySelector('figcaption').after(tabs);
+const total=DATA.nations.reduce((a,r)=>a+Number(r[1]||0),0),max=Math.max(1,...DATA.nations.map(r=>Number(r[1]||0)));
+const fmt=n=>Number(n).toLocaleString('ko-KR');
+DATA.nations.forEach(([name,count])=>{
+ const n=Number(count)||0;const safe=n>=5;
+ const row=document.createElement('div');row.className='map-explorer-bar';
+ const label=document.createElement('span');label.textContent=name;
+ const track=document.createElement('div');track.className='map-explorer-track';
+ const fill=document.createElement('div');fill.className='map-explorer-fill';fill.style.width=(safe?n/max*100:0)+'%';track.append(fill);
+ const value=document.createElement('strong');value.textContent=safe?fmt(n)+'명 · '+(total?n/total*100:0).toFixed(1)+'%':'비공개';
+ row.append(label,track,value);bar.append(row);
+});
+const tbl=document.createElement('table');tbl.className='map-explorer-table';const head=document.createElement('thead');head.innerHTML='<tr><th scope="col">국적 집단</th><th scope="col">응답자 수</th><th scope="col">비율</th></tr>';tbl.append(head);const body=document.createElement('tbody');
+DATA.nations.forEach(([name,count])=>{const n=Number(count)||0,tr=document.createElement('tr');[name,n>=5?fmt(n)+'명':'비공개',n>=5&&total?(n/total*100).toFixed(1)+'%':'—'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});body.append(tr)});tbl.append(body);table.append(tbl);
+const note=document.createElement('p');note.className='map-explorer-note';note.textContent='출처: 이 웹사이트의 설문 집계. 5명 미만인 집단은 기존 공개 기준을 유지합니다. 연도별 자료가 아니므로 시간 재생 기능은 제공하지 않습니다.';table.append(note);
+function activate(which){labels.forEach(([key])=>{panels[key].hidden=key!==which;document.getElementById('nation-tab-'+key)?.setAttribute('aria-selected',String(key===which))});controls.hidden=which!=='map'}
+labels.forEach(([key,label])=>{const btn=document.createElement('button');btn.type='button';btn.id='nation-tab-'+key;btn.setAttribute('role','tab');btn.setAttribute('aria-controls',panels[key].id);btn.textContent=label;btn.onclick=()=>activate(key);tabs.append(btn)});
+let scale=1,dx=0,dy=0;function paint(){svg.style.transform='translate('+dx+'px,'+dy+'px) scale('+scale+')'}
+function zoom(factor){scale=Math.max(1,Math.min(4,scale*factor));if(scale===1){dx=0;dy=0}paint()}
+controls.children[0].onclick=()=>zoom(1.35);controls.children[1].onclick=()=>zoom(1/1.35);controls.children[2].onclick=()=>{scale=1;dx=0;dy=0;paint()};
+let drag=null;svg.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,dx,dy};svg.setPointerCapture(e.pointerId)});
+svg.addEventListener('pointermove',e=>{if(!drag||scale===1)return;dx=drag.dx+e.clientX-drag.x;dy=drag.dy+e.clientY-drag.y;paint()});
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(ev,()=>drag=null);
+viewport.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15)},{passive:false});
+const tooltip=document.createElement('div');tooltip.className='map-explorer-tooltip';tooltip.hidden=true;viewport.append(tooltip);
+const highlighted=svg.querySelectorAll('.map-halo circle,.map-halo text');
+highlighted.forEach(el=>{el.style.cursor='pointer';el.addEventListener('pointerenter',e=>{tooltip.textContent='베트남 · 설문 대상 국가';tooltip.hidden=false});el.addEventListener('pointerleave',()=>tooltip.hidden=true)});
+activate('map');
+})();
 </script>
 </body></html>
