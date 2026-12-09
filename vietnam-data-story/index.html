@@ -617,7 +617,7 @@ const actions=document.createElement('div');actions.className='globe-actions';si
 const krBtn=document.createElement('button'),vnBtn=document.createElement('button'),resetBtn=document.createElement('button');
 krBtn.textContent='한국 선택';vnBtn.textContent='베트남 선택';resetBtn.textContent='전체 보기';actions.append(krBtn,vnBtn,resetBtn);
 const note=document.createElement('p');note.className='map-explorer-note';note.textContent='국가 경계: GeoJSON 공개 지도 자료. 설문 응답자는 기존 공개 집계만 표시하며, 기타·미응답 17명은 임의의 국가에 배정하지 않습니다.';side.append(note);
-let globe=null,features=[],loaded=false,loading=null,selected=null;
+let globe=null,features=[],loaded=false,loading=null,selected=null,syncing=false;
 function isKr(n){return /^(South Korea|Republic of Korea|Korea, Republic of|대한민국)$/i.test(n)}
 function isVn(n){return /^(Vietnam|Viet Nam|베트남)$/i.test(n)}
 function nameOf(f){return f?.properties?.name||f?.properties?.ADMIN||f?.properties?.NAME||'국가'}
@@ -627,10 +627,10 @@ function selectCountry(name){
  info.textContent=koreaSelected?'한국 · 설문 응답자 '+korea+'명 / '+total+'명 ('+percent+'%).':vietnamSelected?'베트남 · 설문 조사 대상 국가입니다. 베트남 국적 응답자 수는 별도로 공개되지 않았습니다.':name?'선택한 국가: '+name+' · 공개된 국적별 응답자 수는 확인할 수 없습니다.':'국가를 선택하거나 지구본을 회전해 보세요.';
  krBtn.setAttribute('aria-pressed',String(koreaSelected));vnBtn.setAttribute('aria-pressed',String(vietnamSelected));
  krArc.setAttribute('stroke-width',koreaSelected?'38':'28');
- if(globe){globe.polygonsData(features).polygonCapColor(f=>{const n=nameOf(f);return n===name?'#ffe4a0':highlight(f)});if(koreaSelected)globe.pointOfView({lat:36,long:128,altitude:1.7},900);else if(vietnamSelected)globe.pointOfView({lat:16,long:107,altitude:1.7},900)}
- if(koreaSelected){const original=[...donut.querySelectorAll('.nation-donut-legend button')].find(b=>b.textContent.includes('한국'));original?.click()}
+ if(globe){globe.polygonsData(features).polygonCapColor(f=>{const n=nameOf(f);return n===name?'#ffe4a0':highlight(f)});if(koreaSelected)globe.pointOfView({lat:36,lng:128,altitude:1.7},900);else if(vietnamSelected)globe.pointOfView({lat:16,lng:107,altitude:1.7},900)}
+ if(koreaSelected){const original=[...donut.querySelectorAll('.nation-donut-legend button')].find(b=>b.textContent.includes('한국'));if(original&&!syncing){syncing=true;original.click();syncing=false}}
 }
-krBtn.onclick=()=>selectCountry('South Korea');vnBtn.onclick=()=>selectCountry('Vietnam');resetBtn.onclick=()=>{selectCountry(null);globe?.pointOfView({lat:21,long:112,altitude:2.3},900)};
+krBtn.onclick=()=>selectCountry('South Korea');vnBtn.onclick=()=>selectCountry('Vietnam');resetBtn.onclick=()=>{selectCountry(null);globe?.pointOfView({lat:21,lng:112,altitude:2.3},900)};
 function loadScript(url){return new Promise((resolve,reject)=>{if(typeof window.Globe==='function')return resolve();const script=document.createElement('script');script.src=url;script.onload=resolve;script.onerror=reject;document.head.append(script)})}
 async function initialize(){
  if(loaded||loading)return loading;
@@ -641,7 +641,7 @@ async function initialize(){
  const response=await fetch('https://raw.githubusercontent.com/johan/world.geo.json/master/countries.geo.json');
  if(!response.ok)throw Error('country boundaries unavailable');
  const geo=await response.json();features=geo.features||[];
- globe=window.Globe()(canvas).width(canvas.clientWidth).height(canvas.clientHeight).backgroundColor('rgba(0,0,0,0)').showAtmosphere(true).atmosphereColor('#6ccac0').atmosphereAltitude(.17).globeImageUrl('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg').polygonsData(features).polygonAltitude(f=>isKr(nameOf(f))||isVn(nameOf(f))?.015:.004).polygonCapColor(highlight).polygonSideColor(()=>'#1d5962').polygonStrokeColor(()=>'#9bbdb6').onPolygonClick(f=>selectCountry(nameOf(f))).polygonLabel(f=>'<div style="padding:6px;background:#123b44;color:white;border-radius:5px">'+nameOf(f)+'</div>');
+ globe=window.Globe()(canvas).width(canvas.clientWidth).height(canvas.clientHeight).backgroundColor('rgba(0,0,0,0)').showAtmosphere(true).atmosphereColor('#6ccac0').atmosphereAltitude(.17).globeImageUrl('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg').polygonsData(features).polygonAltitude(f=>(isKr(nameOf(f))||isVn(nameOf(f)))?0.015:0.004).polygonCapColor(highlight).polygonSideColor(()=>'#1d5962').polygonStrokeColor(()=>'#9bbdb6').onPolygonClick(f=>selectCountry(nameOf(f))).polygonLabel(f=>'<div style="padding:6px;background:#123b44;color:white;border-radius:5px">'+nameOf(f)+'</div>');
  globe.pointOfView({lat:21,lng:112,altitude:2.3},0);
  globe.controls().autoRotate=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;globe.controls().autoRotateSpeed=.35;
  globe.controls().enablePan=false;
@@ -653,7 +653,7 @@ async function initialize(){
 function show(){for(const p of fig.querySelectorAll('.map-explorer-panel'))p.hidden=p!==panel;fig.querySelector('.map-zoom-controls').hidden=true;fig.querySelector('.country-3d-controls').hidden=true;for(const b of tabs.children)b.setAttribute('aria-selected',String(b===tab));initialize()}
 tab.addEventListener('click',show);
 for(const b of tabs.children)if(b!==tab)b.addEventListener('click',()=>{panel.hidden=true;const c=fig.querySelector('.country-3d-controls');if(c)c.hidden=b.textContent.includes('지도')?false:true});
-const originalButtons=[...donut.querySelectorAll('.nation-donut-legend button')];originalButtons.forEach(b=>{b.addEventListener('click',()=>{if(b.textContent.includes('한국')){if(!panel.hidden)selectCountry('South Korea')}else if(!panel.hidden){selected=null;info.textContent='기타·미응답 17명: 국가별 세부 정보가 공개되지 않았습니다.'}})});
+const originalButtons=[...donut.querySelectorAll('.nation-donut-legend button')];originalButtons.forEach(b=>{b.addEventListener('click',()=>{if(b.textContent.includes('한국')){if(!panel.hidden&&!syncing)selectCountry('South Korea')}else if(!panel.hidden){selected=null;info.textContent='기타·미응답 17명: 국가별 세부 정보가 공개되지 않았습니다.'}})});
 })();
 </script>
 </body></html>
