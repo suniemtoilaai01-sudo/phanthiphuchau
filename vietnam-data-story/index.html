@@ -132,6 +132,30 @@ figure{margin:0;min-width:0;border:1px solid #dce5e2;background:#fff;border-radi
 @media(max-width:680px){.chapter,.ending{overflow-wrap:anywhere}.scroll-box{max-width:100%;overflow-x:auto}.map-explorer-tabs{max-width:100%}.eco-scene{min-height:19rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
+<style>
+/* Cohesive Vietnam-inspired editorial palette: energetic accents, calm reading surfaces. */
+:root{--ink:#18313c;--paper:#fffdf8;--sky:#e8f5ef;--muted:#49636b;--teal:#08766b;--sea:#153f50;--warm:#ffdf91;--grey:#d6e3dc;--red:#c34f42}
+body{background:#fffdf8;color:var(--ink)}
+.hero.eco-hero{background:radial-gradient(ellipse at 83% 16%,#286b68 0,transparent 48%),linear-gradient(145deg,#102f41,#174e52 75%,#27635d)}
+.overview{background:linear-gradient(115deg,#e9f6ee,#fffaf0)}
+.chapter:nth-of-type(even){background:#fffdf8}
+.chapter:nth-of-type(odd){background:#f4faf6}
+.chapter .wrap{position:relative}
+.chapter h2,.ending h2{letter-spacing:-.025em;text-wrap:balance}
+.chapter .eyebrow{color:#08766b;font-weight:800;letter-spacing:.06em}
+.chapter figure{background:#fff;border:1px solid #d5e7df;border-radius:1rem;box-shadow:0 9px 24px #173f3920}
+.chapter .insight{background:#eaf6f0;border-left:4px solid #08766b;color:#173b3b;border-radius:0 .7rem .7rem 0}
+.chapter .bridge{border-top:1px solid #d9e7df;padding-top:1rem}
+.data-playground{background:linear-gradient(125deg,#f0f9f3,#fff4e5)}
+.dp-shell{border-color:#b4d6c9;box-shadow:0 14px 32px #14554a1a}
+.dp-fill{background:linear-gradient(90deg,#08766b,#20a78f)}
+.dp-item[aria-pressed=true]{background:#e5f5ed;border-color:#08766b}
+.dp-item strong{color:#12584f}
+.ending{background:linear-gradient(130deg,#e5f3eb,#fff6e6)}
+footer{background:#f1f7f3}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #b76425;outline-offset:3px}
+@media(max-width:680px){.chapter figure{box-shadow:0 4px 14px #173f3912}.chapter h2{font-size:clamp(1.65rem,7vw,2.5rem)}.data-playground .dp-shell{padding:1rem}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
