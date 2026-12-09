@@ -14,6 +14,10 @@ figure{margin:0;min-width:0;border:1px solid #dce5e2;background:#fff;border-radi
 .appeal-lens,.nation-map{margin-bottom:1rem}.lens-options,.map-options{display:flex;flex-wrap:wrap;gap:.42rem;margin:.7rem 0}.lens-options button,.map-options button{min-height:44px;padding:.38rem .65rem;font-size:.84rem;background:#e5f0eb;color:#153b43;border:1px solid #9ab8af}.lens-options button[aria-pressed=true],.map-options button[aria-pressed=true]{background:#08665c;color:#fff}.lens-list{display:grid;gap:.25rem}.lens-row{border-radius:.35rem;min-height:44px;padding:.15rem .28rem;display:grid;grid-template-columns:minmax(0,1fr) 4.7rem;gap:.13rem .3rem;font-size:.86rem;text-align:left;color:#263e4b;background:transparent;border:1px solid transparent;align-items:center}.lens-row[aria-pressed=true]{background:#e9f4ef;border-color:#8db6ac}.lens-row strong{text-align:right;white-space:nowrap}.lens-track{height:.65rem;background:#e2e9e7;grid-column:1/-1;position:relative;border-radius:1rem;margin:.2rem .45rem}.lens-track i{position:absolute;top:50%;transform:translate(-50%,-50%);width:.7rem;height:.7rem;border-radius:50%;background:#64858c}.lens-row[aria-pressed=true] .lens-track i{background:#08746a;outline:2px solid #a32d32;outline-offset:.1rem}.lens-axis{display:flex;justify-content:space-between;margin:0 .7rem;color:#48646b;font-size:.75rem}.map-visual{display:block;width:100%;height:auto;background:#dceeea;border-radius:.65rem}.map-visual .land{fill:#f2f4e7;stroke:#9aafa9;stroke-width:.8}.map-visual .vn-land{fill:#c84b43;stroke:#793229;stroke-width:1}.map-visual .kr-land{fill:#40816f;stroke:#254c45;stroke-width:1}.map-visual .mark{font-size:20px;font-weight:850;paint-order:stroke;stroke:#f8f6ed;stroke-width:4px;fill:#18333b}.map-visual .ring{fill:none;stroke:#a32d32;stroke-width:3}.map-visual .map-line{fill:none;stroke:#365960;stroke-width:1.7}.map-visual .map-halo{filter:drop-shadow(0 1px 1px #fff)}.map-notes{margin-top:.5rem;color:#46616b}
 
 .journey-start{display:inline-block;margin-top:1.1rem;padding:.52rem .8rem;background:#ffdf96;color:#25352d;font-weight:800;border-radius:.45rem;text-decoration:none}.rail nav{flex-wrap:wrap;padding-block:.35rem}.tour-controls,.tour-steps,.tour-year{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:.65rem 0}.tour-controls button,.tour-steps button,.tour-year button{min-height:44px;padding:.42rem .64rem;border:1px solid #9bb4b0;border-radius:.35rem;background:#edf5f0;color:#204b45;font-size:.88rem}.tour-controls button[aria-pressed=true],.tour-steps button[aria-pressed=true]{background:#08675b;color:#fff}.tour-year input{accent-color:#087568;min-width:7rem;flex:1}.tour-legend{color:#47656c;font-size:.85rem;margin-top:.35rem}.tour-value{display:block;font-size:clamp(1.25rem,5vw,2.1rem);font-weight:850;color:#73402e;margin:.55rem 0}.tour-callout{border-left:3px solid #af453e;padding:.65rem .8rem;background:#f7eee2;margin-top:.75rem}.tour-compare{margin-top:.7rem}
+
+#tour-motion{margin:1rem 0 2rem}.motion-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.75fr);gap:clamp(.8rem,3vw,2rem);align-items:start}.motion-pin{position:sticky;top:5.1rem;background:#122f40;color:#fff;border-color:#305463;z-index:1;box-shadow:0 10px 28px #122f4028}.motion-pin figcaption{margin:0}.motion-pin figcaption p,.motion-pin small{color:#dcefe9}.motion-pin svg{display:block;width:100%;height:auto;max-height:36vh}.motion-pin .motion-grid{stroke:#648692;stroke-width:.7;stroke-dasharray:3 5}.motion-pin .motion-label{fill:#d3e5e8;font-size:16px}.motion-pin .ghost{fill:none;stroke:#76939a;stroke-width:2}.motion-pin .live{fill:none;stroke:#ffd98a;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.motion-pin .moving-ring{fill:none;stroke:#ff9689;stroke-width:2.6}.motion-pin .moving-dot{fill:#ffd98a}.motion-pin .motion-stat{display:block;color:#ffd98a;font-weight:850;font-size:clamp(1rem,3.3vw,1.6rem);font-variant-numeric:tabular-nums}.motion-step{min-height:47vh;display:grid;align-content:center;scroll-margin-top:6rem}.motion-step .voice{border:1px solid #cbded6;background:#fff;padding:1rem;border-radius:.65rem}.motion-step .voice p{margin-top:.4rem}.motion-step.current .voice{border-color:#a23136;box-shadow:inset .22rem 0 #a23136}.motion-step .chapter-year{color:#853932;font-weight:850;font-size:.84rem}.motion-help{font-size:.84rem;color:#48636a;margin:.4rem 0 .8rem}.motion-key{white-space:nowrap}.motion-exp{margin-top:.8rem;background:white;border:1px solid #d1e0d9;border-radius:.7rem;padding:.75rem}.motion-exp>summary{font-weight:800;cursor:pointer;min-height:35px}.motion-exp figure{margin:.4rem 0 0}
+@media(max-width:700px){.motion-layout{display:block}.motion-pin{top:4.2rem;padding:.52rem .6rem}.motion-pin svg{max-height:21vh}.motion-pin h3{font-size:1rem}.motion-pin figcaption p{font-size:.73rem}.motion-step{min-height:37vh;align-content:end;padding:.55rem 0}.motion-step:first-child{min-height:29vh}.motion-step .voice{padding:.62rem .75rem}.motion-step h3{font-size:1.05rem}.motion-step p{font-size:.9rem}}
+@media(prefers-reduced-motion:reduce){.motion-pin{position:static}.motion-step{min-height:0;padding:.35rem 0}.motion-layout{display:block}}
 </style>
 </head>
 <body>
@@ -30,7 +34,14 @@ figure{margin:0;min-width:0;border:1px solid #dce5e2;background:#fff;border-radi
 <figure aria-labelledby="love-title" aria-describedby="love-axis"><figcaption><h3 id="love-title">베트남 호감도 분포</h3><p id="love-axis">가로: 호감도 점수 · 세로: 응답자 수(명)</p></figcaption><div class="filter"><label for="ages">연령대</label><select id="ages"></select></div><div class="figure-data" id="love-chart"><p>퀴즈에서 점수를 고르면 결과가 표시됩니다.</p></div></figure>
 
 </div><p class="insight" id="love-insight" hidden></p><p class="bridge">이제 설문 밖으로 시선을 옮겨, 실제 베트남 입국 규모의 변화를 볼까요?</p></div></section>
-<section class="chapter" id="tourism"><div class="wrap"><header><span class="eyebrow">외부 통계 · 베트남으로 향한 발걸음</span><h2>실제 입국은 어떻게 달라졌을까?</h2><p>먼저 아래 버튼으로 입국이 가장 적었던 해, 이후 변화, 마지막 해를 차례로 살펴보세요.</p></header>
+<section class="chapter" id="tourism"><div class="wrap"><header><span class="eyebrow">외부 통계 · 베트남으로 향한 발걸음</span><h2>실제 입국은 어떻게 달라졌을까?</h2><p>아래로 스크롤하면 베트남 외국인 입국 추이가 한 해씩 그려집니다.</p></header>
+<div id="tour-motion" aria-labelledby="motion-heading">
+<p class="motion-help">스크롤 ↓ · 아래 이야기와 그래프가 함께 움직입니다.</p>
+<div class="motion-layout" id="motion-layout">
+<figure class="motion-pin" id="motion-pin"><figcaption><h3 id="motion-heading">베트남 외국인 입국 추이</h3><p>연도별 입국 건수 · 단위: 천 회</p></figcaption><div id="motion-svg"></div><strong class="motion-stat" id="motion-stat"></strong></figure>
+<div id="motion-steps"></div>
+</div></div>
+<details class="motion-exp"><summary>직접 탐색하기 · 지도, 표, 연도 선택</summary>
 <figure aria-labelledby="tour-title" aria-describedby="tour-axis"><figcaption><h3 id="tour-title">베트남 외국인 입국 추이</h3><p id="tour-axis">입국 건수(천 회) · 전국 연도별 집계 <span id="tour-n"></span></p></figcaption>
 <div class="tour-steps" id="tour-steps" role="group" aria-label="입국 추이 이야기 단계"></div>
 <div class="tour-controls" id="tour-views" role="group" aria-label="외부 통계 보기 방식"></div>
@@ -38,7 +49,7 @@ figure{margin:0;min-width:0;border:1px solid #dce5e2;background:#fff;border-radi
 <div class="tour-year"><button type="button" id="tour-play">연도 재생</button><label for="tour-range">연도 선택</label><input type="range" id="tour-range" step="1"><output id="tour-year" for="tour-range"></output></div>
 <p class="tour-callout"><strong id="tour-value" class="tour-value"></strong><span id="tour-comment"></span></p>
 <p><small>단위: 천 회. 2024년은 잠정치입니다. 출처: 베트남 통계청 <a href="https://www.nso.gov.vn/wp-content/uploads/2026/01/NG-TONG-CUC-2024_OKIN_Final.pdf#page=754">2024 통계연감 표 295</a> 및 <a href="https://www.nso.gov.vn/wp-content/uploads/2026/07/NG-TOAN-QUOC-2025.pdf#page=34">2025 통계연감</a>. 두 문서의 공개본은 2026년에 게시됐습니다.</small></p></figure>
-<p class="tour-compare">전국 입국 통계는 실제 입국이 발생한 규모를 보여 줍니다. 우리 설문의 호감도와 방문 의향은 응답자가 직접 보고한 태도입니다.</p>
+</details><p class="tour-compare">전국 입국 통계는 실제 입국이 발생한 규모를 보여 줍니다. 우리 설문의 호감도와 방문 의향은 응답자가 직접 보고한 태도입니다.</p>
 <p class="bridge">다시 설문으로 돌아가, 응답자들이 베트남의 무엇에 끌렸는지 살펴봅니다.</p></div></section>
 <section class="chapter" id="appeal"><div class="wrap"><header><span class="eyebrow">02 · 연상 이미지와 매력</span><h2>어떤 점에 매력을 느낄까?</h2><p>풍경, 음식, 날씨. 어떤 요소에 가장 많은 응답이 모였는지 하나씩 눌러 보세요.</p></header>
 <figure class="appeal-lens" aria-labelledby="lens-title"><figcaption><h3 id="lens-title">베트남의 매력, 항목별로 비교하기</h3><p>Q5 · 가로축: 유효 응답자 대비 선택률(%) · 복수 선택</p></figcaption><div class="lens-options" id="lens-options" role="group" aria-label="주요 매력 요소 선택"></div><div class="lens-list" id="lens-list" role="group" aria-label="매력 요소별 선택률"></div><div class="lens-axis" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><p class="insight" id="lens-detail" aria-live="polite"></p></figure>
@@ -159,6 +170,65 @@ id('tour-play').onclick=()=>{
  },1000);
 };
 selectTourMode(tourMode);paintTour();
+
+const motionPin=id('motion-pin'), motionSteps=id('motion-steps');
+const allPath=tour.map(([,v],i)=>tx(i)+','+ty(v)).join(' ');
+id('motion-svg').innerHTML='<svg viewBox="0 0 520 230" role="img" aria-label="베트남 외국인 입국 추이, 단위 천 회. '+tour.map(([year,value])=>year+'년 '+fmt(value)+'천 회').join(', ')+'"><defs><clipPath id="travel-clip"><rect id="motion-clip" x="0" y="0" width="520" height="230"/></clipPath></defs>'+[0,5000,10000,15000,20000,25000].filter(v=>v<=ceiling).map(v=>'<path class="motion-grid" d="M68 '+ty(v)+'H490"/><text class="motion-label" x="59" y="'+(ty(v)+5)+'" text-anchor="end">'+fmt(v)+'</text>').join('')+'<polyline class="ghost" points="'+allPath+'"/><polyline class="live" clip-path="url(#travel-clip)" points="'+allPath+'"/>'+tour.map(([y],i)=>'<text class="motion-label" x="'+tx(i)+'" y="220" text-anchor="middle">'+y+'</text>').join('')+'<circle class="moving-ring" id="motion-ring" cx="68" cy="196" r="13"/><circle class="moving-dot" id="motion-dot" cx="68" cy="196" r="5"/></svg>';
+const travelScenes=[
+ {index:0,title:'출발점을 기억해 주세요',caption:'그래프의 첫해입니다. 이 점에서 베트남의 입국 추이를 따라가 보겠습니다.'},
+ {index:tourLow,title:'선이 바닥 가까이 내려갑니다',caption:'표시한 기간 가운데 입국 건수가 가장 적었던 해입니다.'},
+ {index:Math.min(tourLow+1,tour.length-1),title:'여기서 방향이 바뀝니다',caption:'입국 건수가 다시 늘기 시작합니다. 아래로 내려가 회복의 폭을 확인해 보세요.'},
+ {index:tour.length-1,title:'마지막 점에 도착했습니다',caption:'표시한 기간 가운데 입국 건수가 가장 많았습니다. 그럼 설문에서 사람들은 베트남의 무엇에 끌렸을까요?'}
+];
+for(const {index,title,caption} of travelScenes){
+ const [year,value]=tour[index];
+ const step=document.createElement('article');
+ step.className='motion-step';
+ step.innerHTML='<div class="voice"><p class="chapter-year">'+year+'년 · '+fmt(value)+'천 회</p><h3>'+title+'</h3><p>'+caption+'</p></div>';
+ motionSteps.append(step);
+}
+const motionClip=id('motion-clip'), motionRing=id('motion-ring'), motionDot=id('motion-dot'), motionStat=id('motion-stat');
+const motionChildren=[...motionSteps.children];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let motionFrame=0, displayedYear=-1;
+const clampMotion=(v,a,b)=>Math.max(a,Math.min(b,v));
+function renderTravelFrame(){
+ motionFrame=0;
+ const screen=innerHeight;
+ const mobile=matchMedia('(max-width: 700px)').matches;
+ const guide=mobile?Math.max(motionPin.getBoundingClientRect().bottom+10,screen*.58):screen*.60;
+ const anchors=motionChildren.map(node=>{const r=node.getBoundingClientRect();return r.top+r.height*.5;});
+ let progress=0;
+ let scene=0;
+ if(reduced.matches){progress=tour.length-1;scene=travelScenes.length-1;}
+ else if(guide>=anchors.at(-1)){progress=tour.length-1;scene=travelScenes.length-1;}
+ else if(guide>=anchors[0]){
+  const start=anchors.findIndex(y=>y>guide)-1;
+  const mix=clampMotion((guide-anchors[start])/(anchors[start+1]-anchors[start]),0,1);
+  const from=travelScenes[start].index,to=travelScenes[start+1].index;
+  progress=from+(to-from)*mix;scene=start+(mix>=.5?1:0);
+ }
+ const floor=Math.floor(progress), ceil=Math.min(floor+1,tour.length-1), ratio=progress-floor;
+ const x=tx(floor)+(tx(ceil)-tx(floor))*ratio;
+ const y=ty(tour[floor][1])+(ty(tour[ceil][1])-ty(tour[floor][1]))*ratio;
+ motionClip.setAttribute('width',x+1);
+ for(const dot of [motionRing,motionDot]){dot.setAttribute('cx',x);dot.setAttribute('cy',y);}
+ const yearIndex=Math.round(progress);
+ if(yearIndex!==displayedYear){
+  displayedYear=yearIndex;
+  const [year,value]=tour[yearIndex];
+  motionStat.textContent=year+'년 · '+fmt(value)+'천 회';
+ }
+ motionChildren.forEach((node,i)=>node.classList.toggle('current',i===scene));
+}
+function queueTravelFrame(){
+ if(!motionFrame)motionFrame=requestAnimationFrame(renderTravelFrame);
+}
+addEventListener('scroll',queueTravelFrame,{passive:true});
+addEventListener('resize',queueTravelFrame);
+reduced.addEventListener('change',queueTravelFrame);
+renderTravelFrame();
+
 
 for(const key of ['images','appeals','cities']){
  const {n,items}=DATA[key], ranked=ranking(items), peak=ranked[0]?.[1]||0;
